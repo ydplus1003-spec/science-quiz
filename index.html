@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사이언스 아레나 - 과학 1-1. 중단원 챌린지</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard 폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* 실시간 LIVE 펄스 애니메이션 */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      50% { box-shadow: 0 0 16px 4px rgba(16, 185, 129, 0.25); }
+    }
+    .live-badge {
+      animation: pulse-glow 2s infinite;
+    }
+  </style>
+  <!-- 배포 설정 데이터 (관리자 모드에서 내보내기 시 자동 갱신되며 비밀번호 평문은 절대 저장되지 않음) -->
+  <script id="appConfigScript">
+    window.__INITIAL_APP_CONFIG__ = {
+  "quizTitle": "과학 1-1. 중단원 챌린지",
+  "unitBadge": "학생용 형성평가 모드",
+  "gasWebAppUrl": "https://script.google.com/macros/s/AKfycbx07QO8J2eI07fPir9UWbWPzch1a9LOE_gx8haUojWj1rCPqhuIuSn1cgYw8G7t7rpZSw/exec",
+  "pinDigest": "305869-904465"
+};
+  </script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.top-2{top:0.5rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.ml-0\.5{margin-left:0.125rem}.ml-1{margin-left:0.25rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2\.5{height:0.625rem}.h-full{height:100%}.h-11{height:2.75rem}.h-5{height:1.25rem}.h-2{height:0.5rem}.h-6{height:1.5rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-2\.5{width:0.625rem}.w-full{width:100%}.w-11{width:2.75rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.min-w-\[140px\]{min-width:140px}.min-w-\[200px\]{min-width:200px}.min-w-\[220px\]{min-width:220px}.min-w-0{min-width:0px}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]){border-color:rgb(30 41 59 / 0.8)}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-emerald-400\/50{border-color:rgb(52 211 153 / 0.5)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-950\/30{background-color:rgb(8 51 68 / 0.3)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/50{background-color:rgb(2 6 23 / 0.5)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-rose-500\/25{background-color:rgb(244 63 94 / 0.25)}.bg-slate-950\/75{background-color:rgb(2 6 23 / 0.75)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-950\/50{--tw-gradient-from:rgb(2 44 34 / 0.5) var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500\/20{--tw-gradient-from:rgb(16 185 129 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-800{--tw-gradient-to:rgb(30 41 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e293b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-800\/95{--tw-gradient-to:rgb(30 41 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(30 41 59 / 0.95) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-cyan-500{--tw-gradient-to:#06b6d4 var(--tw-gradient-to-position)}.to-cyan-950\/40{--tw-gradient-to:rgb(8 51 68 / 0.4) var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-cyan-500\/10{--tw-gradient-to:rgb(6 182 212 / 0.1) var(--tw-gradient-to-position)}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-cyan-100\/90{color:rgb(207 250 254 / 0.9)}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/20{--tw-shadow-color:rgb(16 185 129 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-emerald-500 *::selection{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950 *::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-500::selection{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-500::placeholder{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-600::placeholder{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-300:hover{--tw-bg-opacity:1;background-color:rgb(103 232 249 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500\/30:hover{background-color:rgb(16 185 129 / 0.3)}.hover\:bg-rose-500\/30:hover{background-color:rgb(244 63 94 / 0.3)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900\/90:hover{background-color:rgb(15 23 42 / 0.9)}.hover\:bg-amber-500\/30:hover{background-color:rgb(245 158 11 / 0.3)}.hover\:from-emerald-400:hover{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-cyan-400:hover{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.focus\:border-emerald-400:focus{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:bg-slate-700:disabled{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:w-56{width:14rem}.sm\:w-80{width:20rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-4{gap:1rem}.sm\:self-center{align-self:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:p-4{padding:1rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:col-span-12{grid-column:span 12 / span 12}.md\:col-span-2{grid-column:span 2 / span 2}.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}}@media (min-width: 1280px){.xl\:inline{display:inline}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- ===================================================================== -->
+  <!-- [교사/관리자 전용 상단 내비게이션 바]                                 -->
+  <!-- 비밀번호 인증에 성공한 교사에게만 표시되며 학생 화면에서는 완전히 숨김 -->
+  <!-- ===================================================================== -->
+  <div id="teacherGuideBar" class="bg-slate-900/95 border-b border-amber-500/40 sticky top-0 z-40 backdrop-blur-md hidden">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 text-xs font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          🔐 교사 · 관리자 전용 모드
+        </span>
+        <span class="text-xs text-slate-400 hidden xl:inline">
+          학생들에게는 이 메뉴와 가이드 탭이 절대 보이지 않습니다.
+        </span>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="guideTabButtons">
+        <button onclick="switchMainTab('teacher')" data-tab="teacher" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition">
+          📊 채점·오답 대시보드
+        </button>
+        <button onclick="switchMainTab('admin')" data-tab="admin" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 transition">
+          🚀 배포 설정 &amp; index.html 내보내기
+        </button>
+        <button onclick="switchMainTab('sheet')" data-tab="sheet" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          1️⃣ 시트 구성 &amp; 복사
+        </button>
+        <button onclick="switchMainTab('backend')" data-tab="backend" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          2️⃣ 백엔드 Code.gs
+        </button>
+        <button onclick="switchMainTab('deploy')" data-tab="deploy" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          3️⃣ 배포 방법 안내
+        </button>
+        <button onclick="exitTeacherMode()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 transition">
+          🔓 로그아웃 (학생 화면)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 뷰 1: 학생용 과학 형성평가 웹앱 (Index.html 본체)                 -->
+  <!-- ===================================================================== -->
+  <main id="view-app" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- 상단 헤더 & 실시간 최고 득점자 전광판 (Live Hall of Fame) -->
+    <header class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold mb-2">
+            <span>⚡ SCIENCE ARENA</span>
+            <span class="text-slate-500">|</span>
+            <span id="unitTitleBadge">학생용 형성평가 모드</span>
+          </div>
+          <h1 id="mainQuizTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">과학 1-1. 중단원 챌린지</h1>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <!-- 진행 타이머 (시험 시작 후 활성화) -->
+          <div id="timerBox" class="hidden px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-xs text-slate-400 font-medium">소요 시간</span>
+            <span id="timerDisplay" class="font-mono text-base sm:text-lg font-bold text-amber-300">00:00</span>
+          </div>
+
+          <!-- 교사 모드 진입 버튼 (PIN 인증 필수) -->
+          <button onclick="requestTeacherModeAccess()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 hover:text-amber-300 flex items-center gap-1.5 transition">
+            <span>🔐</span>
+            <span>교사 모드</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 실시간 최고 득점자 전광판 -->
+      <section class="live-badge rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800/95 to-slate-900 border border-emerald-500/40 p-4 sm:p-5 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-pulse"></span>
+              LIVE 랭킹
+            </span>
+            <h2 class="text-sm sm:text-base font-bold text-white">실시간 최고 득점자 (명예의 전당)</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span id="lastSyncText">17:03:20 기준</span>
+            <button onclick="refreshLeaderboardManual()" title="랭킹 새로고침" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              ↻ 갱신
+            </button>
+          </div>
+        </div>
+
+        <!-- 1위 하이라이트 + TOP 5 리스트 -->
+        <div id="leaderboardContainer" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <!-- 1위 최고 득점자 카드 -->
+        <div class="md:col-span-5 rounded-xl bg-gradient-to-br from-emerald-500/20 via-slate-900 to-cyan-500/10 border border-emerald-400/50 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0">
+              👑
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">CURRENT #1 CHAMPION</div>
+              <div class="text-base sm:text-lg font-black text-white truncate">
+                2-3반 김민준
+              </div>
+              <div class="text-xs text-slate-400 font-mono">학번 20307</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-2xl font-black text-emerald-400 leading-none">100<span class="text-xs font-bold">점</span></div>
+            <div class="text-xs text-amber-300 font-mono mt-1">⏱ 44초</div>
+          </div>
+        </div>
+
+        <!-- 2위 ~ 5위 실시간 리스트 -->
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">
+                  2
+                </span>
+                <div class="truncate">
+                  <span class="text-xs text-slate-400 mr-1">2-1</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-100">박서준</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs sm:text-sm font-extrabold text-cyan-300">100점</span>
+                <span class="text-[11px] text-slate-500 font-mono ml-1">(52초)</span>
+              </div>
+            </div>
+          
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">
+                  3
+                </span>
+                <div class="truncate">
+                  <span class="text-xs text-slate-400 mr-1">2-2</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-100">이도현</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs sm:text-sm font-extrabold text-cyan-300">80점</span>
+                <span class="text-[11px] text-slate-500 font-mono ml-1">(39초)</span>
+              </div>
+            </div>
+          
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">
+                  4
+                </span>
+                <div class="truncate">
+                  <span class="text-xs text-slate-400 mr-1">2-3</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-100">최건우</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs sm:text-sm font-extrabold text-cyan-300">80점</span>
+                <span class="text-[11px] text-slate-500 font-mono ml-1">(61초)</span>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+      </section>
+    </header>
+
+    <!-- [단계 1] 학생 인적사항 입력 및 시작 카드 -->
+    <section id="step-login" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 shadow-xl space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-xl font-bold text-white">도전자 정보 입력</h2>
+        <p class="text-sm text-slate-400">
+          정확한 학년, 반, 번호, 이름을 입력하세요. 제출 즉시 학년-반 시트에 학번순으로 자동 기록됩니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="inputGrade" class="block text-xs font-semibold text-slate-300 mb-1.5">학년</label>
+          <select id="inputGrade" onchange="updatePreviewStudentId()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-white font-semibold focus:outline-none focus:border-emerald-400">
+            <option value="1">1학년</option>
+            <option value="2" selected="">2학년</option>
+            <option value="3">3학년</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inputClass" class="block text-xs font-semibold text-slate-300 mb-1.5">반</label>
+          <input id="inputClass" type="number" min="1" max="20" placeholder="예: 3" oninput="updatePreviewStudentId()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-white font-semibold placeholder:text-slate-500 focus:outline-none focus:border-emerald-400">
+        </div>
+
+        <div>
+          <label for="inputNumber" class="block text-xs font-semibold text-slate-300 mb-1.5">번호</label>
+          <input id="inputNumber" type="number" min="1" max="50" placeholder="예: 15" oninput="updatePreviewStudentId()" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-white font-semibold placeholder:text-slate-500 focus:outline-none focus:border-emerald-400">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+        <div>
+          <label for="inputName" class="block text-xs font-semibold text-slate-300 mb-1.5">이름</label>
+          <input id="inputName" type="text" maxlength="20" placeholder="본인 이름을 입력하세요" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-white font-semibold placeholder:text-slate-500 focus:outline-none focus:border-emerald-400">
+        </div>
+
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-4 py-3 flex items-center justify-between">
+          <span class="text-xs text-slate-400">자동 생성 학번 / 저장 시트</span>
+          <div class="text-right">
+            <span id="previewStudentId" class="font-mono text-base font-bold text-emerald-400">20000</span>
+            <span id="previewSheetName" class="ml-2 text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">2-? 시트</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 평가 안내 배너 -->
+      <div class="rounded-xl bg-cyan-950/30 border border-cyan-500/20 p-4 text-xs sm:text-sm text-cyan-100/90 space-y-1">
+        <div class="font-bold text-cyan-300">📌 평가 진행 안내</div>
+        <p>• 총 문항 수: <strong id="totalQuestionCountText" class="text-white">5문항 (총 100점 만점)</strong> (선다형 + 단답형)</p>
+        <p>• 동점일 경우 <strong>소요 시간이 더 짧은 학생</strong>이 실시간 최고 득점자 상위에 오릅니다!</p>
+        <p>• 모든 문제를 제출하면 즉시 <strong>내 점수와 정답, 선생님의 상세 해설</strong>을 확인할 수 있습니다.</p>
+      </div>
+
+      <button id="startQuizBtn" onclick="startQuiz()" class="w-full py-4 rounded-xl font-extrabold text-base bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition">⚡ 형성평가 도전 시작하기</button>
+    </section>
+
+    <!-- [단계 2] 문제 풀이 영역 -->
+    <section id="step-quiz" class="hidden space-y-6">
+      <!-- 상단 고정 진행률 바 -->
+      <div class="sticky top-2 z-30 rounded-2xl bg-slate-900/95 border border-slate-700/80 p-4 backdrop-blur-md shadow-lg">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+          <div class="font-bold text-white">
+            <span id="studentBadgeText" class="text-emerald-400"></span> 도전자 풀이 진행률
+          </div>
+          <div class="font-mono font-bold text-cyan-300">
+            <span id="answeredCountText">0</span> / <span id="quizTotalCountText">0</span> 완료
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 문항 리스트 렌더링 컨테이너 -->
+      <div id="questionListContainer" class="space-y-5"></div>
+
+      <!-- 최종 제출 버튼 -->
+      <div class="pt-2">
+        <button id="submitQuizBtn" onclick="requestSubmitQuiz()" class="w-full py-4 rounded-2xl font-extrabold text-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-xl shadow-emerald-500/20 transition">
+          🚀 답안 제출하고 결과 &amp; 해설 확인하기
+        </button>
+      </div>
+    </section>
+
+    <!-- [단계 3] 채점 결과 및 정답·해설 확인 영역 -->
+    <section id="step-result" class="hidden space-y-6">
+      <!-- 점수 요약 카드 -->
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-emerald-500/40 p-6 sm:p-8 text-center shadow-2xl space-y-4">
+        <div id="resultRankBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+          채점 완료 · 시트 자동 저장됨
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+          <span id="resultStudentName" class="text-emerald-400"></span> 학생의 형성평가 결과
+        </h2>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <div class="text-xs text-slate-400">획득 점수</div>
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">
+              <span id="resultScore">0</span><span class="text-sm text-slate-400 font-normal"> / <span id="resultMaxScore">100</span></span>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <div class="text-xs text-slate-400">정답 문항</div>
+            <div class="text-2xl sm:text-3xl font-black text-cyan-400 mt-1">
+              <span id="resultCorrectCount">0</span><span class="text-sm text-slate-400 font-normal"> 개</span>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <div class="text-xs text-slate-400">소요 시간</div>
+            <div id="resultElapsedText" class="text-xl sm:text-2xl font-black text-amber-300 mt-1.5 font-mono">
+              0초
+            </div>
+          </div>
+        </div>
+
+        <p id="resultSavedNotice" class="text-xs sm:text-sm text-slate-400 pt-1"></p>
+      </div>
+
+      <!-- 문항별 정답 및 상세 해설 리스트 -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">📘 문항별 정답 및 상세 해설</h3>
+          <span class="text-xs text-slate-400">오답 문항의 해설을 꼭 복습하세요!</span>
+        </div>
+        <div id="reviewListContainer" class="space-y-4"></div>
+      </div>
+
+      <div class="pt-2 flex justify-center">
+        <button onclick="resetForNewStudent()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold border border-slate-700 transition">
+          처음 화면으로 돌아가기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 뷰 1-B: 교사 전용 실시간 성취도 & 오답 분석 대시보드              -->
+  <!-- ===================================================================== -->
+  <section id="view-teacher" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 hidden">
+    <!-- 교사 모드 상단 컨트롤 헤더 -->
+    <div class="rounded-2xl bg-slate-900 border border-amber-500/40 p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold">
+          <span>📊 TEACHER DASHBOARD</span>
+          <span>·</span>
+          <span id="teacherSyncTimeText">16:59:10 기준</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white">교사용 실시간 채점 · 오답 · 정답률 분석</h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          학생들이 제출한 정답 개수, 틀린 문항(오답 체크), 개인별 및 문항별 정답률을 학급별로 즉시 확인합니다.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- 학급 필터 -->
+        <select id="teacherClassFilter" onchange="renderTeacherDashboard()" class="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-400"><option value="ALL">전체 학급 보기 (5명)</option><option value="2-1">2-1반 (1명)</option><option value="2-2">2-2반 (1명)</option><option value="2-3">2-3반 (3명)</option></select>
+
+        <!-- 정렬 기준 -->
+        <select id="teacherSortSelect" onchange="renderTeacherDashboard()" class="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+          <option value="studentId">학번순 정렬</option>
+          <option value="scoreDesc">고득점순 정렬</option>
+          <option value="scoreAsc">저득점(지도 필요)순</option>
+          <option value="latest">최근 제출순</option>
+        </select>
+
+        <button onclick="refreshTeacherDashboard(false)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+          ↻ 데이터 새로고침
+        </button>
+
+        <button onclick="exitTeacherMode()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition">
+          🎓 학생 모드로 전환
+        </button>
+      </div>
+    </div>
+
+    <!-- 핵심 요약 지표 (KPI 4종) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 sm:p-5">
+        <div class="text-xs text-slate-400 font-semibold">응시 완료 학생</div>
+        <div class="text-2xl sm:text-3xl font-black text-white mt-1">
+          <span id="kpiTotalStudents">5</span><span class="text-sm font-semibold text-slate-400 ml-1">명</span>
+        </div>
+        <div id="kpiClassCountSub" class="text-xs text-cyan-400 mt-1">총 3개 학급 응시</div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 sm:p-5">
+        <div class="text-xs text-slate-400 font-semibold">평균 점수</div>
+        <div class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">
+          <span id="kpiAvgScore">84.0</span><span class="text-sm font-semibold text-slate-400 ml-1">점</span>
+        </div>
+        <div id="kpiMaxScoreSub" class="text-xs text-slate-400 mt-1">100점 만점 기준</div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4 sm:p-5">
+        <div class="text-xs text-slate-400 font-semibold">전체 평균 정답률</div>
+        <div class="text-2xl sm:text-3xl font-black text-cyan-400 mt-1">
+          <span id="kpiAvgAccuracy">84.0</span><span class="text-sm font-semibold text-slate-400 ml-0.5">%</span>
+        </div>
+        <div id="kpiAvgCorrectSub" class="text-xs text-slate-400 mt-1">평균 정답 4.2개 / 5문항</div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/95 border border-rose-500/30 p-4 sm:p-5">
+        <div class="text-xs text-rose-300 font-semibold">최다 오답 (집중 피드백 문항)</div>
+        <div id="kpiHardestQuestion" class="text-lg sm:text-xl font-black text-rose-400 mt-1 truncate">5번 문항 (정답률 60%)</div>
+        <div id="kpiHardestAccuracySub" class="text-xs text-slate-400 mt-1">5명 중 2명 오답</div>
+      </div>
+    </div>
+
+    <!-- [분석 1] 문항별 정답률 및 오답 학생 수 분석 -->
+    <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">📈 문항별 정답률 및 취약 개념 분석</h3>
+          <p class="text-xs text-slate-400">정답률이 60% 미만인 문항은 빨간색으로 표시되어 수업 중 즉각적인 보충 해설이 가능합니다.</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="inline-flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>우수(80%↑)</span>
+          <span class="inline-flex items-center gap-1 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>보통(60~79%)</span>
+          <span class="inline-flex items-center gap-1 text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>취약(60%↓)</span>
+        </div>
+      </div>
+
+      <div id="questionStatsContainer" class="space-y-3"></div>
+    </div>
+
+    <!-- [분석 2] 학생별 정답 개수 · 틀린 문항(오답 체크) · 정답률 상세 표 -->
+    <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">🧑‍🎓 학생별 정답 개수 · 오답 체크 · 정답률 현황</h3>
+          <p class="text-xs text-slate-400">학생 행의 <strong>[답안 상세]</strong>를 누르면 해당 학생이 실제로 입력한 오답 내용을 문항별로 확인할 수 있습니다.</p>
+        </div>
+        <input id="teacherSearchInput" type="text" placeholder="학번 또는 이름 검색..." oninput="renderTeacherDashboard()" class="w-full sm:w-56 rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400">
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead class="bg-slate-800/90 text-slate-200 font-bold text-xs">
+            <tr>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap">학번</th>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap">학급 / 이름</th>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap text-right">점수</th>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap text-center">정답 개수</th>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap text-center">개인 정답률</th>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap">문항별 O/X 체크</th>
+              <th class="p-3 border-b border-slate-700 min-w-[140px]">틀린 문항 (오답)</th>
+              <th class="p-3 border-b border-slate-700 whitespace-nowrap text-center">상세</th>
+            </tr>
+          </thead>
+          <tbody id="teacherStudentTableBody" class="divide-y divide-slate-800/80 bg-slate-950/50"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 뷰 1-C: 관리자 전용 GitHub Pages 배포 설정 & 원클릭 파일 생성기    -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 hidden">
+    <div class="rounded-2xl bg-slate-900 border border-emerald-500/40 p-6 sm:p-8 shadow-xl space-y-6">
+      <div class="border-b border-slate-800 pb-5 space-y-1">
+        <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider">ADMIN DEPLOY BUILDER · GITHUB PAGES &amp; GAS</span>
+        <h2 class="text-2xl font-extrabold text-white">⚙️ 웹앱 설정 편집 및 배포용 <code class="text-emerald-300">index.html</code> 원클릭 생성</h2>
+        <p class="text-sm text-slate-400">
+          코드를 직접 열어서 수정할 필요 없이 아래 입력칸에서 설정을 바꾼 뒤 버튼만 누르면, 모든 변경 사항이 반영되고 교사 화면이 잠긴 깨끗한 배포용 <code class="text-slate-200">index.html</code>을 바로 다운로드하거나 복사할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 설정 입력 폼 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label for="adminQuizTitle" class="block text-xs font-bold text-slate-300 mb-1.5">평가 웹페이지 메인 제목</label>
+          <input id="adminQuizTitle" type="text" placeholder="예: 과학 중단원 챌린지" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 px-4 py-3 text-sm text-white font-semibold focus:outline-none">
+        </div>
+
+        <div>
+          <label for="adminUnitBadge" class="block text-xs font-bold text-slate-300 mb-1.5">상단 중단원명 / 배지 문구</label>
+          <input id="adminUnitBadge" type="text" placeholder="예: Ⅱ. 전기와 자기 중단원 형성평가" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 px-4 py-3 text-sm text-white font-semibold focus:outline-none">
+        </div>
+
+        <div class="md:col-span-2 space-y-2">
+          <label for="adminGasUrl" class="block text-xs font-bold text-cyan-300">
+            구글 앱스 스크립트(GAS) 웹앱 배포 URL <span class="text-slate-400 font-normal">(GitHub Pages 배포 시 필수 연결)</span>
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="adminGasUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 px-4 py-3 text-sm text-white font-mono placeholder:text-slate-600 focus:outline-none">
+            <button type="button" onclick="testGasUrlConnection()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 text-xs sm:text-sm font-extrabold shrink-0 transition">
+              🔌 GAS 연결 테스트
+            </button>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            • Apps Script에서 웹앱 배포 후 발급된 <code class="text-slate-200">/exec</code> 주소를 여기에 입력하면, <strong>GitHub Pages</strong>에서도 구글 시트의 문제를 실시간으로 불러오고 학년-반별 시트에 채점 결과를 자동 저장합니다. (GAS 자체 URL로만 사용하실 경우 비워두셔도 됩니다.)
+          </p>
+        </div>
+
+        <div class="md:col-span-2 rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-2">
+          <label for="adminNewPin" class="block text-xs font-bold text-amber-300">
+            🔐 교사 모드 비밀번호 변경 <span class="text-slate-400 font-normal">(변경하지 않으려면 비워두세요)</span>
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+            <input id="adminNewPin" type="password" placeholder="새 비밀번호 입력 (미입력 시 현재 비밀번호 유지)" class="w-full sm:w-80 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 px-4 py-2.5 text-sm text-white font-bold focus:outline-none">
+            <span class="text-xs text-slate-400">
+              ※ 비밀번호는 코드 내부에 평문으로 저장되지 않고 단방향 해시값으로 변환되어 학생들이 소스 보기로도 알아낼 수 없습니다. (GAS 연동 시 <code class="text-slate-300">Code.gs</code>의 <code class="text-slate-300">TEACHER_PIN</code>도 동일하게 맞춰주세요.)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 설정 즉시 적용 & 원클릭 배포 파일 내보내기 액션 카드 -->
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-950/50 via-slate-900 to-cyan-950/40 border border-emerald-500/40 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">📦 원클릭 배포용 파일 내보내기 (GitHub Pages / GAS 겸용)</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              버튼을 누르면 위 수정 사항이 자동 반영되며, 학생 첫 화면(로그인 대기 상태)으로 초기화된 완성본 코드가 출력됩니다.
+            </p>
+          </div>
+          <button type="button" onclick="applyAdminConfigChanges(false)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 shrink-0 transition">
+            ✅ 현재 미리보기에만 먼저 적용
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="downloadDeployIndexHtml()" class="w-full py-4 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition">
+            <span>💾</span>
+            <span>배포용 index.html 파일 다운로드</span>
+          </button>
+
+          <button type="button" onclick="copyDeployIndexHtml()" class="w-full py-4 px-5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition">
+            <span>📋</span>
+            <span>배포용 index.html 전체 코드 복사</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 뷰 2: [1단계] 구글 스프레드시트 구성 가이드 및 원클릭 TSV 복사     -->
+  <!-- ===================================================================== -->
+  <section id="view-sheet" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6 hidden">
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STEP 1 · GOOGLE SHEETS</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">구글 스프레드시트 구성 및 복사용 템플릿</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            새 구글 스프레드시트를 만든 뒤 첫 번째 시트 탭 이름을 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-bold">문제</code>로 변경하고, 아래 데이터를 복사해 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">A1</code> 셀에 붙여넣으세요(<kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Ctrl+V</kbd>).
+          </p>
+        </div>
+        <button onclick="copyTextById('tsvTemplateBox', '스프레드시트 문제 템플릿이 복사되었습니다! 구글 시트 A1 셀에 Ctrl+V 하세요.')" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+          📋 시트 붙여넣기용 데이터 복사
+        </button>
+      </div>
+
+      <!-- 시트 구조 설명 카드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2">
+          <h3 class="font-bold text-emerald-400 text-sm">① [문제] 시트 열 구성 (선생님 입력용)</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+            <li>• <strong>A열 (번호)</strong>: 문항 번호 (1, 2, 3...)</li>
+            <li>• <strong>B열 (유형)</strong>: <code class="text-cyan-300">선다형</code> 또는 <code class="text-amber-300">단답형</code></li>
+            <li>• <strong>C열 (배점)</strong>: 문항 배점 숫자 (예: 20)</li>
+            <li>• <strong>D열 (문제)</strong>: 학생에게 표시할 질문 내용</li>
+            <li>• <strong>E~I열 (보기1~보기5)</strong>: 선다형 보기 입력 (4지선다면 보기5 비움, 단답형은 모두 비움)</li>
+            <li>• <strong>J열 (정답)</strong>: 선다형은 정답 번호(예: <code class="text-emerald-300">3</code>), 단답형은 정답 텍스트(복수 정답 허용 시 쉼표로 구분, 예: <code class="text-emerald-300">원소,원소(Element)</code>)</li>
+            <li>• <strong>K열 (해설)</strong>: 제출 완료 후 학생에게 보여줄 상세 해설</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2">
+          <h3 class="font-bold text-cyan-400 text-sm">② [학년-반] 결과 시트 (백엔드 자동 생성 &amp; 정렬)</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+            <li>• 학생이 제출하면 예: <code class="text-cyan-300">2-1</code>, <code class="text-cyan-300">2-2</code>, <code class="text-cyan-300">2-3</code> 시트가 <strong>자동으로 생성</strong>됩니다.</li>
+            <li>• 저장 항목: <code class="text-slate-200">학번 | 학년 | 반 | 번호 | 이름 | 점수 | 정답개수 | 정답률(%) | 틀린문항 | 소요시간(초) | 제출일시 | 정오표 | 문항별 답안...</code></li>
+            <li>• <strong>교사 모드 연동</strong>: 시트에 저장된 모든 반 데이터를 웹앱의 <strong>[🔐 교사 모드]</strong> 대시보드에서 실시간 그래프와 표로 바로 조회할 수 있습니다.</li>
+            <li>• <strong>학번순 자동 정렬</strong>: 새 응답이 들어올 때마다 5자리 학번(예: <code class="text-emerald-300">20305</code>) 기준으로 <strong>오름차순 자동 정렬</strong>됩니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 미리보기 테이블 -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-slate-400">시트 구성 미리보기 (A1:K6 예시 - 중학교 과학 물질의 구성 중단원)</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-800 text-emerald-300 font-bold">
+              <tr>
+                <th class="p-2.5 border-r border-slate-700">A:번호</th>
+                <th class="p-2.5 border-r border-slate-700">B:유형</th>
+                <th class="p-2.5 border-r border-slate-700">C:배점</th>
+                <th class="p-2.5 border-r border-slate-700 min-w-[200px]">D:문제</th>
+                <th class="p-2.5 border-r border-slate-700">E:보기1</th>
+                <th class="p-2.5 border-r border-slate-700">F:보기2</th>
+                <th class="p-2.5 border-r border-slate-700">G:보기3</th>
+                <th class="p-2.5 border-r border-slate-700">H:보기4</th>
+                <th class="p-2.5 border-r border-slate-700">I:보기5</th>
+                <th class="p-2.5 border-r border-slate-700">J:정답</th>
+                <th class="p-2.5 min-w-[220px]">K:해설</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300">
+              <tr>
+                <td class="p-2.5 border-r border-slate-800">1</td>
+                <td class="p-2.5 border-r border-slate-800 text-cyan-300">선다형</td>
+                <td class="p-2.5 border-r border-slate-800">20</td>
+                <td class="p-2.5 border-r border-slate-800">원자가 전자를 잃거나 얻어서 전하를 띠게 된 입자는?</td>
+                <td class="p-2.5 border-r border-slate-800">분자</td>
+                <td class="p-2.5 border-r border-slate-800">원소</td>
+                <td class="p-2.5 border-r border-slate-800">이온</td>
+                <td class="p-2.5 border-r border-slate-800">원자핵</td>
+                <td class="p-2.5 border-r border-slate-800">중성자</td>
+                <td class="p-2.5 border-r border-slate-800 font-bold text-emerald-400">3</td>
+                <td class="p-2.5">전자를 잃으면 양이온(+), 얻으면 음이온(-)이 됩니다.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border-r border-slate-800">2</td>
+                <td class="p-2.5 border-r border-slate-800 text-amber-300">단답형</td>
+                <td class="p-2.5 border-r border-slate-800">20</td>
+                <td class="p-2.5 border-r border-slate-800">더 이상 다른 물질로 분해되지 않으며 물질을 이루는 기본 성분을 무엇이라 하는가?</td>
+                <td class="p-2.5 border-r border-slate-800 text-slate-600">(비움)</td>
+                <td class="p-2.5 border-r border-slate-800 text-slate-600">(비움)</td>
+                <td class="p-2.5 border-r border-slate-800 text-slate-600">(비움)</td>
+                <td class="p-2.5 border-r border-slate-800 text-slate-600">(비움)</td>
+                <td class="p-2.5 border-r border-slate-800 text-slate-600">(비움)</td>
+                <td class="p-2.5 border-r border-slate-800 font-bold text-emerald-400">원소</td>
+                <td class="p-2.5">물질을 이루는 기본 성분은 원소, 기본 입자는 원자입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 탭 구분(TSV) 복사용 텍스트 영역 -->
+      <div class="space-y-2">
+        <label for="tsvTemplateBox" class="block text-xs font-bold text-emerald-300">
+          👇 아래 텍스트는 탭(Tab)으로 구분되어 있어 복사 후 구글 시트 A1 셀에 붙여넣으면 셀마다 정확히 나뉘어 들어갑니다.
+        </label>
+        <textarea id="tsvTemplateBox" readonly="" rows="8" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-4 font-mono text-xs text-slate-200 focus:outline-none"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 뷰 3: [2단계] 백엔드 Code.gs 전체 코드                            -->
+  <!-- ===================================================================== -->
+  <section id="view-backend" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6 hidden">
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STEP 2 · BACKEND (Code.gs)</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">구글 앱스 스크립트 백엔드 <code class="text-emerald-300">Code.gs</code></h2>
+          <p class="text-sm text-slate-400 mt-1">
+            스프레드시트 상단 메뉴 <strong>[확장 프로그램] → [Apps Script]</strong>를 열고, 기본 <code class="text-slate-200">Code.gs</code> 내용을 모두 지운 뒤 아래 코드를 붙여넣으세요.
+          </p>
+        </div>
+        <button onclick="copyTextById('codeGsBox', 'Code.gs 백엔드 코드가 클립보드에 복사되었습니다!')" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+          📋 Code.gs 전체 복사
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div class="font-bold text-emerald-400 mb-1">🔒 학생/교사 모드 보안 분리</div>
+          <p class="text-slate-400"><code class="text-slate-200">TEACHER_PIN</code>을 백엔드 서버에서 검증하며 학생 화면에는 어떠한 비밀번호 힌트도 노출되지 않습니다.</p>
+        </div>
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div class="font-bold text-cyan-400 mb-1">🌐 GitHub Pages 완벽 호환</div>
+          <p class="text-slate-400"><code class="text-slate-200">doGet</code>과 외부 통신용 <code class="text-slate-200">doPost</code>가 모두 구현되어 GitHub Pages에서도 시트 저장·랭킹 연동이 작동합니다.</p>
+        </div>
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div class="font-bold text-amber-300 mb-1">⚡ 초기 시트 자동 생성 지원</div>
+          <p class="text-slate-400">Apps Script 편집기에서 <code class="text-slate-200">setupProblemSheet</code> 함수를 1회 실행하면 <code class="text-slate-200">문제</code> 시트를 자동 세팅해 줍니다.</p>
+        </div>
+      </div>
+
+      <textarea id="codeGsBox" readonly="" rows="22" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-4 font-mono text-xs text-emerald-200 leading-relaxed focus:outline-none"></textarea>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 뷰 4: [3단계] GitHub Pages & GAS 웹앱 배포 가이드                 -->
+  <!-- ===================================================================== -->
+  <section id="view-deploy" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6 hidden">
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">STEP 3 · GITHUB PAGES &amp; GAS DEPLOY</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">GitHub Pages 또는 GAS 웹앱 배포 방법</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            상단 <strong>[🚀 배포 설정 &amp; index.html 내보내기]</strong> 탭에서 설정을 마친 후 다운로드하거나 아래 버튼으로 배포용 코드를 복사하세요.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="downloadDeployIndexHtml()" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+            💾 index.html 다운로드
+          </button>
+          <button onclick="copyDeployIndexHtml()" class="px-4 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+            📋 전체 코드 복사
+          </button>
+        </div>
+      </div>
+
+      <ol class="space-y-4 text-sm text-slate-300">
+        <li class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+          <span class="font-extrabold text-emerald-400">1. 구글 앱스 스크립트(Code.gs) 웹앱 배포 후 URL 복사</span>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            구글 스프레드시트의 Apps Script에 <code class="text-emerald-300">Code.gs</code>를 붙여넣고 <strong>[배포] → [새 배포] → [웹 앱]</strong>(실행 주체: <code class="text-white">나</code>, 액세스 권한: <code class="text-emerald-300">모든 사용자</code>)으로 배포한 뒤 생성된 <code class="text-cyan-300">https://script.google.com/macros/s/.../exec</code> 주소를 복사합니다.
+          </p>
+        </li>
+        <li class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+          <span class="font-extrabold text-emerald-400">2. 관리자 모드에서 URL 입력 및 배포용 index.html 다운로드</span>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            상단 <strong>[🚀 배포 설정 &amp; index.html 내보내기]</strong> 탭에서 단원명과 복사한 GAS 웹앱 URL을 붙여넣고 <strong>[💾 배포용 index.html 파일 다운로드]</strong> 버튼을 클릭합니다.
+          </p>
+        </li>
+        <li class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+          <span class="font-extrabold text-emerald-400">3-A. GitHub Pages로 배포할 경우 (추천 · 깔끔한 주소)</span>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            다운로드한 <code class="text-white font-bold">index.html</code> 파일을 GitHub 저장소(Repository)에 그대로 업로드(Upload files)하고 <strong>Settings → Pages</strong>를 활성화하면 코드 직접 수정 없이 즉시 학생용 형성평가 사이트가 완성됩니다!
+          </p>
+        </li>
+        <li class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+          <span class="font-extrabold text-cyan-400">3-B. GAS 자체 Index.html로 배포할 경우</span>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            GitHub 없이 GAS만으로 운영하려면 Apps Script에서 <strong>[파일 +] → [HTML]</strong>로 <code class="text-white font-bold">Index</code> 파일을 만들고 <strong>[📋 전체 코드 복사]</strong>로 복사한 코드를 붙여넣은 뒤 웹앱으로 배포하세요.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 커스텀 모달 & 토스트 알림 (alert / confirm 대체 UI)                    -->
+  <!-- ===================================================================== -->
+  <div id="customModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="max-w-lg w-full rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-white">🔐 교사 전용 모드</h3>
+      <p id="modalMessage" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">선생님 전용 화면입니다. 관리자 비밀번호를 입력하세요.</p>
+      <div id="modalCustomBody" class="hidden"></div>
+      <div id="modalActions" class="flex justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 font-extrabold text-xs sm:text-sm shadow-2xl transition-all bg-emerald-400 text-slate-950 hidden">✅ 연결 성공! 시트에서 10개의 문항을 정상 확인했습니다.</div>
+
+  <!-- ===================================================================== -->
+  <!-- 클라이언트 스크립트 + GAS 연동 + 교사용 템플릿 생성기                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 실행 환경 판별:
+     * 1) IS_GAS_ENV: 구글 앱스 스크립트 자체 웹앱 내부에서 실행 중일 때
+     * 2) hasRemoteGasUrl(): GitHub Pages 등 외부 호스팅에서 GAS 웹앱 URL이 연결되어 있을 때
+     * 3) 둘 다 아닐 때: 내장 미리보기 시뮬레이션 모드
+     */
+    const IS_GAS_ENV = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    const appConfig = Object.assign(
+      {
+        quizTitle: '과학 중단원 챌린지',
+        unitBadge: '학생용 형성평가 모드',
+        gasWebAppUrl: '',
+        pinDigest: '305869-904465'
+      },
+      window.__INITIAL_APP_CONFIG__ || {}
+    );
+
+    function hasRemoteGasUrl() {
+      return !IS_GAS_ENV && Boolean((appConfig.gasWebAppUrl || '').trim());
+    }
+
+    /**
+     * 교사 비밀번호 단방향 해시 검증 함수
+     * - 소스 코드에 실제 비밀번호 평문을 절대 남기지 않기 위해 해시 요약값만 비교합니다.
+     */
+    function computePinDigest(pin) {
+      const s = String(pin || '').trim();
+      let a = 173;
+      let b = 911;
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        a = (a * 31 + c) % 1000003;
+        b = (b * 37 + c) % 1000033;
+      }
+      return a + '-' + b;
+    }
+
+    /**
+     * GAS 백엔드 통합 호출기 (GAS 내부 google.script.run 및 GitHub Pages 외부 fetch 자동 지원)
+     */
+    function callGasBackend(action, params, onSuccess, onFailure) {
+      if (IS_GAS_ENV) {
+        const runner = google.script.run
+          .withSuccessHandler(onSuccess)
+          .withFailureHandler((err) => onFailure && onFailure(err));
+
+        if (action === 'getInitialData') runner.getInitialData();
+        else if (action === 'getTopScorers') runner.getTopScorers();
+        else if (action === 'submitAssessment') runner.submitAssessment(params.payload);
+        else if (action === 'getTeacherDashboardData') runner.getTeacherDashboardData(params.pin);
+        return;
+      }
+
+      const url = (appConfig.gasWebAppUrl || '').trim();
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action }, params || {}))
+      })
+        .then((r) => r.json())
+        .then(onSuccess)
+        .catch((err) => onFailure && onFailure(err));
+    }
+
+    // 전역 상태 관리
+    const state = {
+      questions: [],             // 서버에서 받아온 문제 목록 (정답/해설 제외)
+      answers: {},               // 학생이 입력한 답안 { [문항번호]: 답안문자열 }
+      student: null,             // { grade, classNum, studentNum, studentId, name }
+      startTimeMs: null,         // 시험 시작 시각
+      timerInterval: null,       // 소요시간 타이머 핸들
+      leaderboardInterval: null, // 실시간 최고 득점자 폴링 핸들
+      isSubmitting: false,
+      // 교사 모드 전용 상태
+      teacherAuthenticated: false,
+      teacherPin: '',
+      teacherData: null          // { questions, students }
+    };
+
+    // 미리보기(데모) 전용 중학교 과학 샘플 문제 은행
+    const DEMO_QUESTION_BANK = [
+      {
+        no: 1,
+        type: '선다형',
+        points: 20,
+        question: '원자가 전자를 잃거나 얻어서 전하를 띠게 된 입자를 무엇이라고 하는가?',
+        choices: ['분자', '원소', '이온', '원자핵', '중성자'],
+        answer: '3',
+        explanation: '전기를 띠지 않는 중성 원자가 전자를 잃으면 양이온(+), 전자를 얻으면 음이온(-)이 됩니다.'
+      },
+      {
+        no: 2,
+        type: '선다형',
+        points: 20,
+        question: '염화 나트륨(NaCl) 수용액과 질산 은(AgNO₃) 수용액을 반응시켰을 때 생성되는 흰색 앙금의 화학식으로 옳은 것은?',
+        choices: ['AgCl', 'CuS', 'BaSO₄', 'CaCO₃', 'PbI₂'],
+        answer: '1',
+        explanation: '염화 이온(Cl⁻)과 은 이온(Ag⁺)이 만나 물에 녹지 않는 흰색 앙금인 염화 은(AgCl)을 생성합니다.'
+      },
+      {
+        no: 3,
+        type: '단답형',
+        points: 20,
+        question: '더 이상 다른 물질로 분해되지 않으며, 물질을 이루는 기본 성분을 무엇이라고 하는지 두 글자로 쓰시오.',
+        choices: [],
+        answer: '원소',
+        explanation: '물질을 이루는 기본 성분은 원소라고 하며, 물질을 이루는 기본 입자는 원자라고 합니다.'
+      },
+      {
+        no: 4,
+        type: '선다형',
+        points: 20,
+        question: '불꽃 반응 실험을 할 때 구리(Cu) 원소가 포함된 물질에서 나타나는 특유의 불꽃색은?',
+        choices: ['노란색', '보라색', '빨간색', '청록색', '주황색'],
+        answer: '4',
+        explanation: '주요 불꽃 반응색: 나트륨(노란색), 칼륨(보라색), 리튬·스트론튬(빨간색), 구리(청록색), 칼슘(주황색).'
+      },
+      {
+        no: 5,
+        type: '단답형',
+        points: 20,
+        question: '산소 분자 3개를 원소 기호와 숫자를 사용하여 화학식으로 나타내시오. (예: 물 분자 2개 = 2H2O)',
+        choices: [],
+        answer: '3O2,3O₂',
+        explanation: '산소 분자 1개는 산소 원자 2개가 결합한 O₂이므로, 분자 3개는 앞에 계수 3을 붙여 3O₂(3O2)로 나타냅니다.'
+      }
+    ];
+
+    // 미리보기(데모) 전용 실시간 랭킹 초기 데이터
+    let demoLeaderboard = [
+      { classGroup: '2-3', studentId: '20307', name: '김민준', score: 100, elapsedSec: 44, submittedAt: '방금 전' },
+      { classGroup: '2-1', studentId: '20114', name: '박서준', score: 100, elapsedSec: 52, submittedAt: '2분 전' },
+      { classGroup: '2-2', studentId: '20209', name: '이도현', score: 80, elapsedSec: 39, submittedAt: '4분 전' },
+      { classGroup: '2-3', studentId: '20321', name: '최건우', score: 80, elapsedSec: 61, submittedAt: '6분 전' }
+    ];
+
+    // 미리보기(데모) 전용 교사 모드 학생 제출 누적 데이터
+    let demoSubmissions = [
+      {
+        studentId: '20114', grade: 2, classNum: 1, studentNum: 14, classGroup: '2-1', name: '박서준',
+        score: 100, maxScore: 100, correctCount: 5, totalQuestions: 5, accuracyRate: 100,
+        wrongQuestions: [], elapsedSec: 52, submittedAt: '2025-05-12 10:12:04',
+        oxList: ['O', 'O', 'O', 'O', 'O'],
+        studentAnswers: ['3', '1', '원소', '4', '3O2']
+      },
+      {
+        studentId: '20209', grade: 2, classNum: 2, studentNum: 9, classGroup: '2-2', name: '이도현',
+        score: 80, maxScore: 100, correctCount: 4, totalQuestions: 5, accuracyRate: 80,
+        wrongQuestions: [5], elapsedSec: 39, submittedAt: '2025-05-12 10:10:19',
+        oxList: ['O', 'O', 'O', 'O', 'X'],
+        studentAnswers: ['3', '1', '원소', '4', 'O6']
+      },
+      {
+        studentId: '20307', grade: 2, classNum: 3, studentNum: 7, classGroup: '2-3', name: '김민준',
+        score: 100, maxScore: 100, correctCount: 5, totalQuestions: 5, accuracyRate: 100,
+        wrongQuestions: [], elapsedSec: 44, submittedAt: '2025-05-12 10:14:30',
+        oxList: ['O', 'O', 'O', 'O', 'O'],
+        studentAnswers: ['3', '1', '원소', '4', '3O2']
+      },
+      {
+        studentId: '20315', grade: 2, classNum: 3, studentNum: 15, classGroup: '2-3', name: '정우진',
+        score: 60, maxScore: 100, correctCount: 3, totalQuestions: 5, accuracyRate: 60,
+        wrongQuestions: [3, 5], elapsedSec: 74, submittedAt: '2025-05-12 10:08:51',
+        oxList: ['O', 'O', 'X', 'O', 'X'],
+        studentAnswers: ['3', '1', '원자', '4', '3O']
+      },
+      {
+        studentId: '20321', grade: 2, classNum: 3, studentNum: 21, classGroup: '2-3', name: '최건우',
+        score: 80, maxScore: 100, correctCount: 4, totalQuestions: 5, accuracyRate: 80,
+        wrongQuestions: [2], elapsedSec: 61, submittedAt: '2025-05-12 10:07:12',
+        oxList: ['O', 'X', 'O', 'O', 'O'],
+        studentAnswers: ['3', '4', '원소', '4', '3O2']
+      }
+    ];
+
+    // =====================================================================
+    // 초기화
+    // =====================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // 학생 접속 시 교사 전용 상단 바는 항상 숨김 상태로 시작 (비밀번호 인증 후에만 표시)
+      document.getElementById('teacherGuideBar').classList.add('hidden');
+      applyConfigToStudentHeader();
+      updatePreviewStudentId();
+      loadInitialQuizAndLeaderboard();
+
+      // 10초마다 실시간 최고 득점자 자동 갱신 (Polling)
+      state.leaderboardInterval = setInterval(() => {
+        fetchLatestLeaderboard(true);
+        const teacherView = document.getElementById('view-teacher');
+        if (state.teacherAuthenticated && teacherView && !teacherView.classList.contains('hidden')) {
+          refreshTeacherDashboard(true);
+        }
+      }, 10000);
+    });
+
+    function applyConfigToStudentHeader() {
+      const titleEl = document.getElementById('mainQuizTitle');
+      const badgeEl = document.getElementById('unitTitleBadge');
+      if (titleEl && appConfig.quizTitle) titleEl.textContent = appConfig.quizTitle;
+      if (badgeEl && appConfig.unitBadge) badgeEl.textContent = appConfig.unitBadge;
+      document.title = `사이언스 아레나 - ${appConfig.quizTitle || '과학 중단원 형성평가'}`;
+    }
+
+    /**
+     * 교사/관리자 메인 탭 전환 (인증된 교사만 교사 전용 뷰로 이동 가능)
+     */
+    function switchMainTab(tabKey) {
+      if (tabKey !== 'app' && !state.teacherAuthenticated) {
+        requestTeacherModeAccess();
+        return;
+      }
+
+      const views = ['app', 'teacher', 'admin', 'sheet', 'backend', 'deploy'];
+      views.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== tabKey);
+      });
+
+      document.querySelectorAll('#guideTabButtons .tab-btn').forEach((btn) => {
+        const tab = btn.getAttribute('data-tab');
+        const isActive = tab === tabKey;
+        if (tab === 'teacher') {
+          btn.className = isActive
+            ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition'
+            : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition';
+        } else if (tab === 'admin') {
+          btn.className = isActive
+            ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 transition'
+            : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition';
+        } else {
+          btn.className = isActive
+            ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition'
+            : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        }
+      });
+    }
+
+    // =====================================================================
+    // 백엔드 통신 (GAS 웹앱 / GitHub Pages 원격 GAS / 로컬 미리보기 자동 분기)
+    // =====================================================================
+    function loadInitialQuizAndLeaderboard() {
+      const startBtn = document.getElementById('startQuizBtn');
+
+      if (IS_GAS_ENV || hasRemoteGasUrl()) {
+        callGasBackend(
+          'getInitialData',
+          {},
+          (res) => {
+            if (!res || !res.success) {
+              showToast(res?.message || '문제 시트를 불러오지 못했습니다.', true);
+              startBtn.textContent = '문제 시트 확인 필요';
+              return;
+            }
+            applyLoadedQuizData(res.questions, res.leaderboard);
+          },
+          (err) => {
+            showToast('서버 연결 오류: ' + (err?.message || err), true);
+          }
+        );
+      } else {
+        // GAS 연결 전 미리보기 환경: 정답과 해설을 제외한 클라이언트용 문제 객체 생성
+        const clientSafeQuestions = DEMO_QUESTION_BANK.map((q) => ({
+          no: q.no,
+          type: q.type,
+          points: q.points,
+          question: q.question,
+          choices: q.choices
+        }));
+        applyLoadedQuizData(clientSafeQuestions, demoLeaderboard);
+      }
+    }
+
+    function applyLoadedQuizData(questions, leaderboard) {
+      state.questions = questions || [];
+      const totalPoints = state.questions.reduce((acc, q) => acc + (Number(q.points) || 0), 0);
+      document.getElementById('totalQuestionCountText').textContent =
+        `${state.questions.length}문항 (총 ${totalPoints}점 만점)`;
+
+      const startBtn = document.getElementById('startQuizBtn');
+      if (state.questions.length > 0) {
+        startBtn.disabled = false;
+        startBtn.textContent = '⚡ 형성평가 도전 시작하기';
+      } else {
+        startBtn.disabled = true;
+        startBtn.textContent = '출제된 문제가 없습니다 ([문제] 시트를 확인하세요)';
+      }
+
+      renderLeaderboard(leaderboard || []);
+      updateSyncTimestamp();
+    }
+
+    /**
+     * 실시간 최고 득점자 갱신
+     */
+    function fetchLatestLeaderboard(silent = true) {
+      if (IS_GAS_ENV || hasRemoteGasUrl()) {
+        callGasBackend(
+          'getTopScorers',
+          {},
+          (res) => {
+            if (res && res.success) {
+              renderLeaderboard(res.leaderboard || []);
+              updateSyncTimestamp();
+              if (!silent) showToast('실시간 최고 득점자 랭킹을 갱신했습니다.');
+            }
+          }
+        );
+      } else {
+        renderLeaderboard(demoLeaderboard);
+        updateSyncTimestamp();
+        if (!silent) showToast('실시간 최고 득점자 랭킹을 갱신했습니다.');
+      }
+    }
+
+    function refreshLeaderboardManual() {
+      fetchLatestLeaderboard(false);
+    }
+
+    function updateSyncTimestamp() {
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      const syncEl = document.getElementById('lastSyncText');
+      if (syncEl) syncEl.textContent = `${timeStr} 기준`;
+    }
+
+    /**
+     * 실시간 최고 득점자 전광판 UI 렌더링
+     */
+    function renderLeaderboard(list) {
+      const container = document.getElementById('leaderboardContainer');
+      if (!container) return;
+
+      if (!list || list.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-12 rounded-xl bg-slate-950/60 border border-slate-800 py-4 px-4 text-center text-xs sm:text-sm text-slate-400">
+            아직 첫 번째 득점자가 없습니다! 지금 문제를 풀고 <strong class="text-emerald-400">전체 1위 챔피언</strong>에 이름을 올리세요!
+          </div>
+        `;
+        return;
+      }
+
+      const champion = list[0];
+      const runnersUp = list.slice(1, 5);
+
+      const runnersHtml = runnersUp.length > 0
+        ? runnersUp.map((item, idx) => `
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">
+                  ${idx + 2}
+                </span>
+                <div class="truncate">
+                  <span class="text-xs text-slate-400 mr-1">${escapeHtml(item.classGroup)}</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-100">${escapeHtml(item.name)}</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs sm:text-sm font-extrabold text-cyan-300">${item.score}점</span>
+                <span class="text-[11px] text-slate-500 font-mono ml-1">(${item.elapsedSec}초)</span>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="sm:col-span-2 text-xs text-slate-500 py-4 text-center">다음 도전자를 기다리고 있습니다...</div>`;
+
+      container.innerHTML = `
+        <!-- 1위 최고 득점자 카드 -->
+        <div class="md:col-span-5 rounded-xl bg-gradient-to-br from-emerald-500/20 via-slate-900 to-cyan-500/10 border border-emerald-400/50 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0">
+              👑
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">CURRENT #1 CHAMPION</div>
+              <div class="text-base sm:text-lg font-black text-white truncate">
+                ${escapeHtml(champion.classGroup)}반 ${escapeHtml(champion.name)}
+              </div>
+              <div class="text-xs text-slate-400 font-mono">학번 ${escapeHtml(String(champion.studentId))}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-2xl font-black text-emerald-400 leading-none">${champion.score}<span class="text-xs font-bold">점</span></div>
+            <div class="text-xs text-amber-300 font-mono mt-1">⏱ ${champion.elapsedSec}초</div>
+          </div>
+        </div>
+
+        <!-- 2위 ~ 5위 실시간 리스트 -->
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${runnersHtml}
+        </div>
+      `;
+    }
+
+    // =====================================================================
+    // 학생 학번 자동 조합 & 시험 시작
+    // =====================================================================
+    function updatePreviewStudentId() {
+      const grade = Number(document.getElementById('inputGrade').value) || 2;
+      const clsRaw = document.getElementById('inputClass').value.trim();
+      const numRaw = document.getElementById('inputNumber').value.trim();
+
+      const cls = clsRaw ? Math.max(1, Math.min(99, Number(clsRaw))) : 0;
+      const num = numRaw ? Math.max(1, Math.min(99, Number(numRaw))) : 0;
+
+      const studentId = `${grade}${String(cls).padStart(2, '0')}${String(num).padStart(2, '0')}`;
+      document.getElementById('previewStudentId').textContent = studentId;
+      document.getElementById('previewSheetName').textContent = `${grade}-${cls || '?'} 시트`;
+    }
+
+    function startQuiz() {
+      const grade = Number(document.getElementById('inputGrade').value);
+      const classNum = Number(document.getElementById('inputClass').value);
+      const studentNum = Number(document.getElementById('inputNumber').value);
+      const name = document.getElementById('inputName').value.trim();
+
+      if (!classNum || classNum < 1 || classNum > 30) {
+        showToast('정확한 반 숫자를 입력해 주세요.', true);
+        document.getElementById('inputClass').focus();
+        return;
+      }
+      if (!studentNum || studentNum < 1 || studentNum > 60) {
+        showToast('정확한 출석 번호를 입력해 주세요.', true);
+        document.getElementById('inputNumber').focus();
+        return;
+      }
+      if (name.length < 2) {
+        showToast('이름을 두 글자 이상 정확히 입력해 주세요.', true);
+        document.getElementById('inputName').focus();
+        return;
+      }
+
+      const studentId = `${grade}${String(classNum).padStart(2, '0')}${String(studentNum).padStart(2, '0')}`;
+      state.student = { grade, classNum, studentNum, studentId, name };
+      state.answers = {};
+      state.startTimeMs = Date.now();
+
+      // 화면 전환
+      document.getElementById('step-login').classList.add('hidden');
+      document.getElementById('step-result').classList.add('hidden');
+      document.getElementById('step-quiz').classList.remove('hidden');
+      document.getElementById('timerBox').classList.remove('hidden');
+
+      document.getElementById('studentBadgeText').textContent =
+        `[${grade}-${classNum} / ${studentId} ${name}]`;
+      document.getElementById('quizTotalCountText').textContent = state.questions.length;
+
+      renderQuestions();
+      updateProgress();
+      startElapsedTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startElapsedTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const display = document.getElementById('timerDisplay');
+      state.timerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - state.startTimeMs) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        display.textContent = `${mm}:${ss}`;
+      }, 500);
+    }
+
+    // =====================================================================
+    // 문항 렌더링 (선다형 & 단답형) 및 답안 입력 처리
+    // =====================================================================
+    function renderQuestions() {
+      const container = document.getElementById('questionListContainer');
+      container.innerHTML = state.questions.map((q, index) => {
+        const isMultiple = q.type === '선다형' && Array.isArray(q.choices) && q.choices.length > 0;
+
+        const inputAreaHtml = isMultiple
+          ? `<div class="grid grid-cols-1 gap-2.5 pt-2">
+              ${q.choices.map((choiceText, cIdx) => {
+                const choiceNum = String(cIdx + 1);
+                return `
+                  <button type="button"
+                    onclick="selectChoice(${q.no}, '${choiceNum}')"
+                    id="q-${q.no}-choice-${choiceNum}"
+                    class="choice-btn text-left w-full rounded-xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 px-4 py-3.5 flex items-center gap-3 transition">
+                    <span class="choice-badge w-7 h-7 rounded-lg bg-slate-800 text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">
+                      ${choiceNum}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-200 font-medium">${escapeHtml(choiceText)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>`
+          : `<div class="pt-2">
+              <input type="text"
+                id="q-${q.no}-short"
+                placeholder="정답을 직접 입력하세요 (띄어쓰기 무관)"
+                oninput="inputShortAnswer(${q.no}, this.value)"
+                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 px-4 py-3.5 text-white font-semibold placeholder:text-slate-500 focus:outline-none transition" />
+            </div>`;
+
+        return `
+          <article class="rounded-2xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 shadow-lg space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs">
+                  Q${index + 1}
+                </span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-xs font-semibold ${isMultiple ? 'text-cyan-300' : 'text-amber-300'}">
+                  ${escapeHtml(q.type)}
+                </span>
+              </div>
+              <span class="text-xs font-bold text-slate-400">${q.points}점</span>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug pt-1">
+              ${escapeHtml(q.question)}
+            </h3>
+
+            ${inputAreaHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectChoice(questionNo, choiceNum) {
+      state.answers[questionNo] = String(choiceNum);
+
+      const q = state.questions.find((item) => item.no === questionNo);
+      if (q && q.choices) {
+        q.choices.forEach((_, idx) => {
+          const num = String(idx + 1);
+          const btn = document.getElementById(`q-${questionNo}-choice-${num}`);
+          if (!btn) return;
+          const badge = btn.querySelector('.choice-badge');
+          if (num === String(choiceNum)) {
+            btn.className = 'choice-btn text-left w-full rounded-xl bg-emerald-500/15 border-2 border-emerald-400 px-4 py-3.5 flex items-center gap-3 transition';
+            if (badge) badge.className = 'choice-badge w-7 h-7 rounded-lg bg-emerald-400 text-slate-950 text-xs font-black flex items-center justify-center shrink-0';
+          } else {
+            btn.className = 'choice-btn text-left w-full rounded-xl bg-slate-950/70 hover:bg-slate-800/90 border border-slate-800 px-4 py-3.5 flex items-center gap-3 transition';
+            if (badge) badge.className = 'choice-badge w-7 h-7 rounded-lg bg-slate-800 text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0';
+          }
+        });
+      }
+      updateProgress();
+    }
+
+    function inputShortAnswer(questionNo, val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        state.answers[questionNo] = trimmed;
+      } else {
+        delete state.answers[questionNo];
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = state.questions.length;
+      const answered = state.questions.filter((q) => {
+        const ans = state.answers[q.no];
+        return ans !== undefined && String(ans).trim() !== '';
+      }).length;
+
+      document.getElementById('answeredCountText').textContent = answered;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+    }
+
+    // =====================================================================
+    // 제출 확인 및 채점 결과 · 정답/해설 표시
+    // =====================================================================
+    function requestSubmitQuiz() {
+      if (state.isSubmitting) return;
+
+      const unanswered = state.questions
+        .map((q, idx) => ({ no: q.no, displayNo: idx + 1 }))
+        .filter((item) => !state.answers[item.no] || String(state.answers[item.no]).trim() === '');
+
+      if (unanswered.length > 0) {
+        const missingList = unanswered.map((u) => `${u.displayNo}번`).join(', ');
+        openModal(
+          '아직 풀지 않은 문제가 있습니다!',
+          `미입력 문항: ${missingList}\n그래도 지금 답안을 제출하고 채점할까요?`,
+          [
+            { label: '돌아가서 마저 풀기', primary: false, onClick: closeModal },
+            { label: '지금 제출하기', primary: true, onClick: () => { closeModal(); executeSubmitQuiz(); } }
+          ]
+        );
+        return;
+      }
+
+      executeSubmitQuiz();
+    }
+
+    function executeSubmitQuiz() {
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - state.startTimeMs) / 1000));
+      const submitBtn = document.getElementById('submitQuizBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ 채점 및 학년-반 시트 정렬 저장 중...';
+
+      const payload = {
+        student: state.student,
+        answers: state.answers,
+        elapsedSec
+      };
+
+      if (IS_GAS_ENV || hasRemoteGasUrl()) {
+        callGasBackend(
+          'submitAssessment',
+          { payload },
+          (res) => {
+            state.isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = '🚀 답안 제출하고 결과 & 해설 확인하기';
+
+            if (!res || !res.success) {
+              showToast(res?.message || '채점 중 오류가 발생했습니다.', true);
+              return;
+            }
+            displayResultView(res);
+          },
+          (err) => {
+            state.isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = '🚀 답안 제출하고 결과 & 해설 확인하기';
+            showToast('제출 실패: ' + (err?.message || err), true);
+          }
+        );
+      } else {
+        // GAS 연결 전 미리보기 시뮬레이션 수행
+        setTimeout(() => {
+          const simResult = simulateServerGrading(payload);
+          state.isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '🚀 답안 제출하고 결과 & 해설 확인하기';
+          displayResultView(simResult);
+        }, 400);
+      }
+    }
+
+    /**
+     * 미리보기 환경용 서버 채점 & 실시간 랭킹/교사 대시보드 업데이트 시뮬레이터
+     */
+    function simulateServerGrading(payload) {
+      let score = 0;
+      let maxScore = 0;
+      let correctCount = 0;
+      const wrongQuestions = [];
+      const oxList = [];
+      const studentAnswers = [];
+
+      const reviews = DEMO_QUESTION_BANK.map((q) => {
+        maxScore += q.points;
+        const rawUserAns = payload.answers[q.no] ? String(payload.answers[q.no]).trim() : '';
+        studentAnswers.push(rawUserAns || '(미입력)');
+        const acceptedList = String(q.answer).split(',').map((a) => normalizeAnswerClient(a));
+        const isCorrect = rawUserAns !== '' && acceptedList.includes(normalizeAnswerClient(rawUserAns));
+
+        if (isCorrect) {
+          score += q.points;
+          correctCount++;
+          oxList.push('O');
+        } else {
+          wrongQuestions.push(q.no);
+          oxList.push('X');
+        }
+
+        return {
+          no: q.no,
+          type: q.type,
+          points: q.points,
+          question: q.question,
+          choices: q.choices,
+          userAnswer: rawUserAns || '(미입력)',
+          correctAnswer: String(q.answer).split(',')[0],
+          isCorrect,
+          explanation: q.explanation
+        };
+      });
+
+      const classGroup = `${payload.student.grade}-${payload.student.classNum}`;
+      const accuracyRate = DEMO_QUESTION_BANK.length > 0
+        ? Math.round((correctCount / DEMO_QUESTION_BANK.length) * 100)
+        : 0;
+
+      demoLeaderboard.push({
+        classGroup,
+        studentId: payload.student.studentId,
+        name: payload.student.name,
+        score,
+        elapsedSec: payload.elapsedSec,
+        submittedAt: '방금 전'
+      });
+
+      // 점수 내림차순 -> 소요시간 오름차순 정렬
+      demoLeaderboard.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.elapsedSec - b.elapsedSec;
+      });
+      demoLeaderboard = demoLeaderboard.slice(0, 5);
+
+      // 교사 대시보드 시뮬레이션 데이터에도 누적 & 학번 오름차순 정렬
+      const nowStr = new Date().toTimeString().split(' ')[0];
+      demoSubmissions.push({
+        studentId: payload.student.studentId,
+        grade: payload.student.grade,
+        classNum: payload.student.classNum,
+        studentNum: payload.student.studentNum,
+        classGroup,
+        name: payload.student.name,
+        score,
+        maxScore,
+        correctCount,
+        totalQuestions: DEMO_QUESTION_BANK.length,
+        accuracyRate,
+        wrongQuestions,
+        elapsedSec: payload.elapsedSec,
+        submittedAt: `오늘 ${nowStr}`,
+        oxList,
+        studentAnswers
+      });
+      demoSubmissions.sort((a, b) => Number(a.studentId) - Number(b.studentId));
+
+      return {
+        success: true,
+        sheetName: classGroup,
+        score,
+        maxScore,
+        correctCount,
+        totalCount: DEMO_QUESTION_BANK.length,
+        accuracyRate,
+        wrongQuestions,
+        elapsedSec: payload.elapsedSec,
+        reviews,
+        leaderboard: demoLeaderboard
+      };
+    }
+
+    function normalizeAnswerClient(str) {
+      return String(str || '')
+        .replace(/\s+/g, '')
+        .replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2')
+        .replace(/₃/g, '3').replace(/₄/g, '4')
+        .toLowerCase();
+    }
+
+    /**
+     * 채점 완료 후 점수 카드 + 정답 및 해설 렌더링
+     */
+    function displayResultView(res) {
+      document.getElementById('step-quiz').classList.add('hidden');
+      document.getElementById('timerBox').classList.add('hidden');
+      document.getElementById('step-result').classList.remove('hidden');
+
+      document.getElementById('resultStudentName').textContent =
+        `${state.student.grade}학년 ${state.student.classNum}반 ${state.student.name}`;
+      document.getElementById('resultScore').textContent = res.score;
+      document.getElementById('resultMaxScore').textContent = res.maxScore;
+      document.getElementById('resultCorrectCount').textContent = `${res.correctCount} / ${res.totalCount}`;
+      document.getElementById('resultElapsedText').textContent = `${res.elapsedSec}초`;
+      document.getElementById('resultSavedNotice').textContent =
+        `✅ 구글 스프레드시트 [${res.sheetName}] 시트에 학번(${state.student.studentId}) 오름차순으로 정렬·저장되었습니다.`;
+
+      // 실시간 전광판 즉시 갱신
+      if (res.leaderboard) {
+        renderLeaderboard(res.leaderboard);
+        updateSyncTimestamp();
+      }
+
+      // 문항별 정답 및 해설 카드 생성
+      const reviewContainer = document.getElementById('reviewListContainer');
+      reviewContainer.innerHTML = (res.reviews || []).map((r, idx) => {
+        const statusBadge = r.isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">⭕ 정답 (+${r.points}점)</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-extrabold">❌ 오답 (0점)</span>`;
+
+        const formatChoiceLabel = (ansVal) => {
+          if (r.type === '선다형' && Array.isArray(r.choices) && r.choices.length > 0) {
+            const cIdx = Number(ansVal) - 1;
+            if (cIdx >= 0 && cIdx < r.choices.length) {
+              return `${ansVal}번 (${r.choices[cIdx]})`;
+            }
+          }
+          return ansVal;
+        };
+
+        return `
+          <article class="rounded-2xl bg-slate-900/95 border ${r.isCorrect ? 'border-emerald-500/30' : 'border-rose-500/40'} p-5 sm:p-6 space-y-4 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-black text-white">문항 ${idx + 1}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${escapeHtml(r.type)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <h4 class="text-base font-bold text-slate-100 leading-snug">
+              ${escapeHtml(r.question)}
+            </h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+                <div class="text-xs text-slate-400 mb-0.5">내가 제출한 답안</div>
+                <div class="font-bold ${r.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${escapeHtml(formatChoiceLabel(r.userAnswer))}
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-emerald-500/25 p-3">
+                <div class="text-xs text-slate-400 mb-0.5">정답</div>
+                <div class="font-extrabold text-emerald-300">
+                  ${escapeHtml(formatChoiceLabel(r.correctAnswer))}
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-cyan-950/30 border border-cyan-500/25 p-4 text-xs sm:text-sm text-cyan-100 leading-relaxed">
+              <div class="font-extrabold text-cyan-300 mb-1">💡 선생님 해설</div>
+              <p>${escapeHtml(r.explanation || '등록된 해설이 없습니다.')}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForNewStudent() {
+      state.answers = {};
+      state.student = null;
+      document.getElementById('inputNumber').value = '';
+      document.getElementById('inputName').value = '';
+      updatePreviewStudentId();
+
+      document.getElementById('step-result').classList.add('hidden');
+      document.getElementById('step-quiz').classList.add('hidden');
+      document.getElementById('step-login').classList.remove('hidden');
+      fetchLatestLeaderboard(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // 교사 모드 인증 & 실시간 성취도/오답/정답률 대시보드
+    // (학생에게는 어떠한 비밀번호 힌트나 교사 메뉴도 노출하지 않음)
+    // =====================================================================
+    function requestTeacherModeAccess() {
+      if (state.teacherAuthenticated) {
+        document.getElementById('teacherGuideBar').classList.remove('hidden');
+        switchMainTab('teacher');
+        refreshTeacherDashboard(true);
+        return;
+      }
+
+      const customHtml = `
+        <div class="space-y-2 pt-1">
+          <input id="teacherPinInput" type="password" autocomplete="off" placeholder="관리자 비밀번호 입력"
+            onkeydown="if(event.key==='Enter'){verifyAndEnterTeacherMode();}"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 px-4 py-3 text-white font-bold tracking-widest text-center focus:outline-none" />
+          <p id="teacherPinError" class="hidden text-xs text-rose-400 font-semibold text-center"></p>
+        </div>
+      `;
+
+      openModal(
+        '🔐 교사 전용 모드',
+        '선생님 전용 화면입니다. 관리자 비밀번호를 입력하세요.',
+        [
+          { label: '취소', primary: false, onClick: closeModal },
+          { label: '인증하기', primary: true, onClick: verifyAndEnterTeacherMode }
+        ],
+        customHtml
+      );
+
+      setTimeout(() => {
+        const pinEl = document.getElementById('teacherPinInput');
+        if (pinEl) pinEl.focus();
+      }, 60);
+    }
+
+    function onTeacherLoginSuccess(pin, dashboardRes) {
+      state.teacherAuthenticated = true;
+      state.teacherPin = pin;
+      state.teacherData = dashboardRes;
+
+      // 인증 성공 시에만 교사 상단 바, 관리자 설정 폼, Code.gs 복사용 리소스 활성화
+      document.getElementById('teacherGuideBar').classList.remove('hidden');
+      populateAdminFormInputs();
+      populateTeacherResources();
+
+      closeModal();
+      switchMainTab('teacher');
+      populateClassFilterOptions(dashboardRes.students || []);
+      renderTeacherDashboard();
+      showToast('교사 모드로 로그인되었습니다.');
+    }
+
+    function verifyAndEnterTeacherMode() {
+      const pinEl = document.getElementById('teacherPinInput');
+      const errEl = document.getElementById('teacherPinError');
+      const pin = pinEl ? pinEl.value.trim() : '';
+
+      if (!pin) {
+        if (errEl) {
+          errEl.textContent = '비밀번호를 입력해 주세요.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (IS_GAS_ENV || hasRemoteGasUrl()) {
+        callGasBackend(
+          'getTeacherDashboardData',
+          { pin },
+          (res) => {
+            if (!res || !res.success) {
+              if (errEl) {
+                errEl.textContent = '비밀번호가 일치하지 않습니다.';
+                errEl.classList.remove('hidden');
+              }
+              return;
+            }
+            onTeacherLoginSuccess(pin, res);
+          },
+          (err) => {
+            // GAS URL 오류 등으로 통신 실패 시 로컬 해시가 일치하면 관리자 설정 탭으로 복구 진입 허용
+            if (computePinDigest(pin) === appConfig.pinDigest) {
+              onTeacherLoginSuccess(pin, buildDemoTeacherData());
+              switchMainTab('admin');
+              showToast('GAS 서버 응답이 없어 관리자 설정 화면으로 진입했습니다. URL을 확인해 주세요.', true);
+            } else {
+              showToast('서버 인증 오류: ' + (err?.message || err), true);
+            }
+          }
+        );
+      } else {
+        if (computePinDigest(pin) !== appConfig.pinDigest) {
+          if (errEl) {
+            errEl.textContent = '비밀번호가 일치하지 않습니다.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        onTeacherLoginSuccess(pin, buildDemoTeacherData());
+      }
+    }
+
+    function exitTeacherMode() {
+      state.teacherAuthenticated = false;
+      state.teacherPin = '';
+      state.teacherData = null;
+
+      // 로그아웃 시 DOM에서 교사용 코드/데이터 즉시 제거 및 상단 바 완전 숨김
+      document.getElementById('teacherGuideBar').classList.add('hidden');
+      const codeBox = document.getElementById('codeGsBox');
+      if (codeBox) codeBox.value = '';
+
+      ['teacher', 'admin', 'sheet', 'backend', 'deploy'].forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.add('hidden');
+      });
+      document.getElementById('view-app').classList.remove('hidden');
+      showToast('교사 모드가 종료되어 학생용 화면으로 잠겼습니다.');
+    }
+
+    function buildDemoTeacherData() {
+      return {
+        success: true,
+        questions: DEMO_QUESTION_BANK.map((q) => ({
+          no: q.no,
+          type: q.type,
+          points: q.points,
+          question: q.question,
+          choices: q.choices,
+          answer: String(q.answer).split(',')[0]
+        })),
+        students: demoSubmissions.slice()
+      };
+    }
+
+    function refreshTeacherDashboard(silent = false) {
+      if (!state.teacherAuthenticated) return;
+
+      if (IS_GAS_ENV || hasRemoteGasUrl()) {
+        callGasBackend(
+          'getTeacherDashboardData',
+          { pin: state.teacherPin },
+          (res) => {
+            if (res && res.success) {
+              state.teacherData = res;
+              populateClassFilterOptions(res.students || []);
+              renderTeacherDashboard();
+              if (!silent) showToast('교사용 채점 현황을 최신 상태로 갱신했습니다.');
+            }
+          }
+        );
+      } else {
+        state.teacherData = buildDemoTeacherData();
+        populateClassFilterOptions(state.teacherData.students);
+        renderTeacherDashboard();
+        if (!silent) showToast('교사용 채점 현황을 갱신했습니다.');
+      }
+    }
+
+    function populateClassFilterOptions(students) {
+      const select = document.getElementById('teacherClassFilter');
+      if (!select) return;
+      const prevVal = select.value || 'ALL';
+      const classSet = Array.from(new Set(students.map((s) => s.classGroup))).sort();
+
+      select.innerHTML = `<option value="ALL">전체 학급 보기 (${students.length}명)</option>` +
+        classSet.map((cls) => {
+          const cnt = students.filter((s) => s.classGroup === cls).length;
+          return `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}반 (${cnt}명)</option>`;
+        }).join('');
+
+      if (classSet.includes(prevVal)) {
+        select.value = prevVal;
+      } else {
+        select.value = 'ALL';
+      }
+    }
+
+    /**
+     * 교사 모드 대시보드 전체 렌더링 (KPI + 문항별 정답률 + 학생별 오답 표)
+     */
+    function renderTeacherDashboard() {
+      if (!state.teacherData) return;
+      const questions = state.teacherData.questions || [];
+      const allStudents = state.teacherData.students || [];
+
+      const classFilter = document.getElementById('teacherClassFilter').value;
+      const sortKey = document.getElementById('teacherSortSelect').value;
+      const keyword = (document.getElementById('teacherSearchInput').value || '').trim().toLowerCase();
+
+      // 1. 학급 및 검색어 필터링
+      let filtered = allStudents.filter((s) => {
+        if (classFilter !== 'ALL' && s.classGroup !== classFilter) return false;
+        if (keyword) {
+          const hay = `${s.studentId} ${s.name} ${s.classGroup}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      // 2. 정렬 적용
+      filtered.sort((a, b) => {
+        if (sortKey === 'scoreDesc') return (b.score - a.score) || (Number(a.studentId) - Number(b.studentId));
+        if (sortKey === 'scoreAsc') return (a.score - b.score) || (Number(a.studentId) - Number(b.studentId));
+        if (sortKey === 'latest') return String(b.submittedAt).localeCompare(String(a.submittedAt));
+        return Number(a.studentId) - Number(b.studentId);
+      });
+
+      // 동기화 시각 업데이트
+      const nowTime = new Date().toTimeString().split(' ')[0];
+      document.getElementById('teacherSyncTimeText').textContent = `${nowTime} 기준`;
+
+      // 3. 상단 KPI 지표 계산
+      const count = filtered.length;
+      const classGroupsCount = new Set(filtered.map((s) => s.classGroup)).size;
+      const avgScore = count > 0
+        ? (filtered.reduce((acc, s) => acc + Number(s.score || 0), 0) / count).toFixed(1)
+        : '0.0';
+      const avgAccuracy = count > 0
+        ? (filtered.reduce((acc, s) => acc + Number(s.accuracyRate || 0), 0) / count).toFixed(1)
+        : '0.0';
+      const avgCorrect = count > 0
+        ? (filtered.reduce((acc, s) => acc + Number(s.correctCount || 0), 0) / count).toFixed(1)
+        : '0.0';
+
+      document.getElementById('kpiTotalStudents').textContent = count;
+      document.getElementById('kpiClassCountSub').textContent =
+        classFilter === 'ALL' ? `총 ${classGroupsCount}개 학급 응시` : `${classFilter}반 선택됨`;
+      document.getElementById('kpiAvgScore').textContent = avgScore;
+      document.getElementById('kpiAvgAccuracy').textContent = avgAccuracy;
+      document.getElementById('kpiAvgCorrectSub').textContent =
+        `평균 정답 ${avgCorrect}개 / ${questions.length}문항`;
+
+      // 4. 문항별 정답률 계산 및 렌더링
+      const qStats = questions.map((q, qIdx) => {
+        let correctStudents = 0;
+        filtered.forEach((s) => {
+          if (Array.isArray(s.oxList) && s.oxList[qIdx] === 'O') {
+            correctStudents++;
+          }
+        });
+        const rate = count > 0 ? Math.round((correctStudents / count) * 100) : 0;
+        const wrongStudents = count - correctStudents;
+        return {
+          no: q.no,
+          displayNo: qIdx + 1,
+          type: q.type,
+          question: q.question,
+          correctStudents,
+          wrongStudents,
+          rate
+        };
+      });
+
+      // 최다 오답 문항 KPI 표시
+      if (count > 0 && qStats.length > 0) {
+        const hardest = qStats.slice().sort((a, b) => a.rate - b.rate)[0];
+        document.getElementById('kpiHardestQuestion').textContent =
+          `${hardest.displayNo}번 문항 (정답률 ${hardest.rate}%)`;
+        document.getElementById('kpiHardestAccuracySub').textContent =
+          `${count}명 중 ${hardest.wrongStudents}명 오답`;
+      } else {
+        document.getElementById('kpiHardestQuestion').textContent = '응시 데이터 없음';
+        document.getElementById('kpiHardestAccuracySub').textContent = '제출 후 자동 분석됩니다';
+      }
+
+      const qStatsContainer = document.getElementById('questionStatsContainer');
+      if (questions.length === 0) {
+        qStatsContainer.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">등록된 문항이 없습니다.</div>`;
+      } else {
+        qStatsContainer.innerHTML = qStats.map((st) => {
+          const barColor = st.rate >= 80
+            ? 'bg-emerald-400'
+            : (st.rate >= 60 ? 'bg-amber-400' : 'bg-rose-500');
+          const textColor = st.rate >= 80
+            ? 'text-emerald-300'
+            : (st.rate >= 60 ? 'text-amber-300' : 'text-rose-400');
+
+          return `
+            <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 p-3.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 font-extrabold text-white shrink-0">${st.displayNo}번</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-900 text-[11px] text-slate-400 shrink-0">${escapeHtml(st.type)}</span>
+                  <span class="text-slate-200 font-medium truncate">${escapeHtml(st.question)}</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs text-slate-400">정답 <strong class="text-emerald-400">${st.correctStudents}</strong> · 오답 <strong class="text-rose-400">${st.wrongStudents}</strong></span>
+                  <span class="font-mono font-black text-sm ${textColor}">${st.rate}%</span>
+                </div>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} transition-all duration-500" style="width: ${st.rate}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 5. 학생별 정답 개수 / 틀린 문항(오답 체크) / 정답률 테이블 렌더링
+      const tbody = document.getElementById('teacherStudentTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="p-8 text-center text-sm text-slate-400">
+              조건에 해당하는 응시 학생 데이터가 없습니다.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s, sIdx) => {
+        const oxBadges = (s.oxList || []).map((ox, qIdx) => {
+          const isO = ox === 'O';
+          return `<span title="${qIdx + 1}번: ${isO ? '정답' : '오답'}"
+            class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-black mr-1 mb-1 ${
+              isO ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-rose-500/25 text-rose-300 border border-rose-500/40'
+            }">${qIdx + 1}${isO ? 'O' : 'X'}</span>`;
+        }).join('');
+
+        const wrongList = Array.isArray(s.wrongQuestions) ? s.wrongQuestions : [];
+        const wrongHtml = wrongList.length === 0
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">전 문항 정답 🎉</span>`
+          : wrongList.map((qNo) =>
+              `<span class="inline-block px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold mr-1 mb-1">${escapeHtml(String(qNo))}번</span>`
+            ).join('');
+
+        const accColor = s.accuracyRate >= 80
+          ? 'text-emerald-400'
+          : (s.accuracyRate >= 60 ? 'text-amber-300' : 'text-rose-400');
+
+        return `
+          <tr class="hover:bg-slate-900/90 transition">
+            <td class="p-3 font-mono font-bold text-emerald-300 whitespace-nowrap">${escapeHtml(String(s.studentId))}</td>
+            <td class="p-3 whitespace-nowrap">
+              <span class="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 mr-1.5">${escapeHtml(s.classGroup)}</span>
+              <span class="font-bold text-white">${escapeHtml(s.name)}</span>
+            </td>
+            <td class="p-3 text-right font-black text-white whitespace-nowrap">${s.score}<span class="text-xs text-slate-400 font-normal">점</span></td>
+            <td class="p-3 text-center font-bold text-cyan-300 whitespace-nowrap">${s.correctCount} / ${s.totalQuestions}개</td>
+            <td class="p-3 text-center font-mono font-black ${accColor} whitespace-nowrap">${s.accuracyRate}%</td>
+            <td class="p-3 whitespace-nowrap">${oxBadges}</td>
+            <td class="p-3">${wrongHtml}</td>
+            <td class="p-3 text-center whitespace-nowrap">
+              <button onclick="openStudentAnswerDetail(${sIdx})"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition">
+                답안 상세
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // 상세 보기 모달에서 참조할 현재 필터링 목록 보관
+      state.currentFilteredStudents = filtered;
+    }
+
+    /**
+     * 교사 모드: 특정 학생의 문항별 제출 답안 및 오답 비교 모달
+     */
+    function openStudentAnswerDetail(filteredIdx) {
+      const list = state.currentFilteredStudents || [];
+      const student = list[filteredIdx];
+      const questions = state.teacherData?.questions || [];
+      if (!student) return;
+
+      const detailRows = questions.map((q, idx) => {
+        const isO = (student.oxList || [])[idx] === 'O';
+        const stuAns = (student.studentAnswers || [])[idx] ?? '(기록 없음)';
+        return `
+          <div class="rounded-xl p-3 border ${isO ? 'bg-slate-950/60 border-slate-800' : 'bg-rose-950/25 border-rose-500/40'} space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-white">${idx + 1}번 (${escapeHtml(q.type)})</span>
+              <span class="font-black ${isO ? 'text-emerald-400' : 'text-rose-400'}">${isO ? '⭕ 정답' : '❌ 오답'}</span>
+            </div>
+            <p class="text-xs text-slate-300">${escapeHtml(q.question)}</p>
+            <div class="flex flex-wrap gap-3 pt-1 text-xs">
+              <span>학생 답안: <strong class="${isO ? 'text-emerald-300' : 'text-rose-300'}">${escapeHtml(String(stuAns))}</strong></span>
+              <span>정답: <strong class="text-cyan-300">${escapeHtml(String(q.answer))}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const customBody = `
+        <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+          ${detailRows}
+        </div>
+      `;
+
+      openModal(
+        `🧑‍🎓 ${student.classGroup}반 ${student.name} (${student.studentId}) 답안 분석`,
+        `총점 ${student.score}점 · 정답 ${student.correctCount}/${student.totalQuestions}개 (정답률 ${student.accuracyRate}%) · 소요시간 ${student.elapsedSec}초`,
+        [{ label: '닫기', primary: true, onClick: closeModal }],
+        customBody
+      );
+    }
+
+    // =====================================================================
+    // 커스텀 모달 / 토스트 / 클립보드 복사 유틸리티 (alert 사용 금지 준수)
+    // =====================================================================
+    function openModal(title, message, actions, customBodyHtml = '') {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+
+      const customBody = document.getElementById('modalCustomBody');
+      if (customBodyHtml) {
+        customBody.innerHTML = customBodyHtml;
+        customBody.classList.remove('hidden');
+      } else {
+        customBody.innerHTML = '';
+        customBody.classList.add('hidden');
+      }
+
+      const actionsBox = document.getElementById('modalActions');
+      actionsBox.innerHTML = '';
+
+      actions.forEach((act) => {
+        const btn = document.createElement('button');
+        btn.textContent = act.label;
+        btn.className = act.primary
+          ? 'px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition'
+          : 'px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition';
+        btn.onclick = act.onClick;
+        actionsBox.appendChild(btn);
+      });
+
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+      document.getElementById('modalCustomBody').innerHTML = '';
+      document.getElementById('modalCustomBody').classList.add('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = `fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 font-extrabold text-xs sm:text-sm shadow-2xl transition-all ${
+        isError ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-slate-950'
+      }`;
+      box.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function copyRawTextToClipboard(rawText, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = rawText;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('복사에 실패했습니다. 직접 선택하여 복사해 주세요.', true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyTextById(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyRawTextToClipboard(el.value, successMsg);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =====================================================================
+    // [관리자 모드] 설정 편집 & 배포용 index.html 원클릭 생성(다운로드/복사)
+    // =====================================================================
+    function populateAdminFormInputs() {
+      document.getElementById('adminQuizTitle').value = appConfig.quizTitle || '';
+      document.getElementById('adminUnitBadge').value = appConfig.unitBadge || '';
+      document.getElementById('adminGasUrl').value = appConfig.gasWebAppUrl || '';
+      document.getElementById('adminNewPin').value = '';
+    }
+
+    function applyAdminConfigChanges(silent = false) {
+      const newTitle = document.getElementById('adminQuizTitle').value.trim();
+      const newBadge = document.getElementById('adminUnitBadge').value.trim();
+      const newGasUrl = document.getElementById('adminGasUrl').value.trim();
+      const newPin = document.getElementById('adminNewPin').value.trim();
+
+      if (newTitle) appConfig.quizTitle = newTitle;
+      if (newBadge) appConfig.unitBadge = newBadge;
+      appConfig.gasWebAppUrl = newGasUrl;
+
+      if (newPin) {
+        appConfig.pinDigest = computePinDigest(newPin);
+        state.teacherPin = newPin;
+        document.getElementById('adminNewPin').value = '';
+        populateTeacherResources();
+      }
+
+      applyConfigToStudentHeader();
+      loadInitialQuizAndLeaderboard();
+
+      if (!silent) {
+        showToast('설정이 반영되었습니다. 이제 아래 버튼으로 배포용 index.html을 저장하세요!');
+      }
+    }
+
+    function testGasUrlConnection() {
+      const testUrl = document.getElementById('adminGasUrl').value.trim();
+      if (!testUrl) {
+        showToast('테스트할 GAS 웹앱 URL(.../exec)을 먼저 입력해 주세요.', true);
+        return;
+      }
+
+      showToast('GAS 웹앱 서버에 연결 테스트 중...');
+      fetch(testUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'getInitialData' })
+      })
+        .then((r) => r.json())
+        .then((res) => {
+          if (res && res.success) {
+            showToast(`✅ 연결 성공! 시트에서 ${res.questions.length}개의 문항을 정상 확인했습니다.`);
+          } else {
+            showToast('응답 오류: ' + (res?.message || '시트 구성을 확인하세요.'), true);
+          }
+        })
+        .catch(() => {
+          showToast('연결 실패: Code.gs 최신 코드 배포 여부와 [모든 사용자] 권한 설정을 확인하세요.', true);
+        });
+    }
+
+    /**
+     * 현재 수정된 appConfig를 반영하고, 교사 화면/모달/임시 데이터를 모두 초기화하여
+     * 학생들에게 바로 배포 가능한 깨끗한 index.html 전체 소스를 생성합니다.
+     */
+    function generateCleanDeployHtml() {
+      const clone = document.documentElement.cloneNode(true);
+
+      // 1. 최신 설정을 JSON으로 안전하게 직렬화 (비밀번호 평문 제외, 해시만 저장)
+      const safeConfig = {
+        quizTitle: appConfig.quizTitle,
+        unitBadge: appConfig.unitBadge,
+        gasWebAppUrl: appConfig.gasWebAppUrl,
+        pinDigest: appConfig.pinDigest
+      };
+      const configJson = JSON.stringify(safeConfig, null, 2).replace(/<\//g, '<\\/');
+      const cfgScript = clone.querySelector('#appConfigScript');
+      if (cfgScript) {
+        cfgScript.textContent = `\n    window.__INITIAL_APP_CONFIG__ = ${configJson};\n  `;
+      }
+
+      // 2. 정적 헤더 타이틀/배지 텍스트 동기화
+      const titleEl = clone.querySelector('#mainQuizTitle');
+      if (titleEl) titleEl.textContent = safeConfig.quizTitle;
+      const badgeEl = clone.querySelector('#unitTitleBadge');
+      if (badgeEl) badgeEl.textContent = safeConfig.unitBadge;
+      const headTitle = clone.querySelector('title');
+      if (headTitle) headTitle.textContent = `사이언스 아레나 - ${safeConfig.quizTitle}`;
+
+      // 3. 교사 전용 바 및 모든 관리자/가이드 뷰 강제 잠금(hidden), 학생 첫 화면으로 초기화
+      const hideIds = [
+        'teacherGuideBar', 'view-teacher', 'view-admin', 'view-sheet',
+        'view-backend', 'view-deploy', 'step-quiz', 'step-result',
+        'timerBox', 'customModal', 'toastBox'
+      ];
+      hideIds.forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+
+      const showIds = ['view-app', 'step-login'];
+      showIds.forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.classList.remove('hidden');
+      });
+
+      // 4. 런타임에 렌더링된 민감/임시 DOM 내용 비우기 (교사용 Code.gs 텍스트 및 학생 표 등 완전 제거)
+      const clearIds = [
+        'questionListContainer', 'reviewListContainer', 'teacherStudentTableBody',
+        'questionStatsContainer', 'modalCustomBody', 'modalActions'
+      ];
+      clearIds.forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.innerHTML = '';
+      });
+
+      [
+        'codeGsBox', 'tsvTemplateBox', 'adminQuizTitle', 'adminUnitBadge',
+        'adminGasUrl', 'adminNewPin', 'inputClass', 'inputNumber',
+        'inputName', 'teacherSearchInput'
+      ].forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) {
+          el.value = '';
+          el.removeAttribute('value');
+          if (el.tagName === 'TEXTAREA') el.textContent = '';
+        }
+      });
+
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function downloadDeployIndexHtml() {
+      applyAdminConfigChanges(true);
+      const htmlContent = generateCleanDeployHtml();
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'index.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('수정 사항이 모두 반영된 배포용 index.html 파일이 다운로드되었습니다!');
+    }
+
+    function copyDeployIndexHtml() {
+      applyAdminConfigChanges(true);
+      const htmlContent = generateCleanDeployHtml();
+      copyRawTextToClipboard(htmlContent, '수정 사항이 모두 반영된 배포용 index.html 전체 코드가 클립보드에 복사되었습니다!');
+    }
+
+    function copyCurrentHtmlSource() {
+      copyDeployIndexHtml();
+    }
+
+    // =====================================================================
+    // 교사용 구축 가이드: 시트 복사용 TSV & 백엔드 Code.gs 생성
+    // =====================================================================
+    function populateTeacherResources() {
+      // 1. 구글 시트 A1에 바로 붙여넣을 수 있는 TSV(탭 구분) 문자열 생성
+      const tsvRows = [
+        ['번호', '유형', '배점', '문제', '보기1', '보기2', '보기3', '보기4', '보기5', '정답', '해설'],
+        ['1', '선다형', '20', '원자가 전자를 잃거나 얻어서 전하를 띠게 된 입자를 무엇이라고 하는가?', '분자', '원소', '이온', '원자핵', '중성자', '3', '전기를 띠지 않는 중성 원자가 전자를 잃으면 양이온(+), 전자를 얻으면 음이온(-)이 됩니다.'],
+        ['2', '선다형', '20', '염화 나트륨(NaCl) 수용액과 질산 은(AgNO₃) 수용액을 반응시켰을 때 생성되는 흰색 앙금의 화학식으로 옳은 것은?', 'AgCl', 'CuS', 'BaSO₄', 'CaCO₃', 'PbI₂', '1', '염화 이온(Cl⁻)과 은 이온(Ag⁺)이 만나 물에 녹지 않는 흰색 앙금인 염화 은(AgCl)을 생성합니다.'],
+        ['3', '단답형', '20', '더 이상 다른 물질로 분해되지 않으며, 물질을 이루는 기본 성분을 무엇이라고 하는지 두 글자로 쓰시오.', '', '', '', '', '', '원소', '물질을 이루는 기본 성분은 원소라고 하며, 기본 입자는 원자라고 합니다.'],
+        ['4', '선다형', '20', '불꽃 반응 실험을 할 때 구리(Cu) 원소가 포함된 물질에서 나타나는 특유의 불꽃색은?', '노란색', '보라색', '빨간색', '청록색', '주황색', '4', '불꽃 반응색: 나트륨(노란색), 칼륨(보라색), 리튬/스트론튬(빨간색), 구리(청록색), 칼슘(주황색).'],
+        ['5', '단답형', '20', '산소 분자 3개를 원소 기호와 숫자를 사용하여 화학식으로 나타내시오. (예: 물 분자 2개 = 2H2O)', '', '', '', '', '', '3O2,3O₂', '산소 분자 1개는 O₂이므로 분자 3개는 앞에 계수 3을 붙여 3O₂(3O2)로 나타냅니다.']
+      ];
+      document.getElementById('tsvTemplateBox').value = tsvRows.map((r) => r.join('\t')).join('\n');
+
+      // 현재 인증된 교사의 PIN을 런타임에만 주입 (Index.html 소스 코드에는 평문 PIN이 절대 남지 않음)
+      const activePinForGs = (state.teacherPin || '').replace(/"/g, '\\"');
+
+      // 2. 백엔드 Code.gs 전체 코드 (GAS 자체 배포 + GitHub Pages 외부 연동 doPost 모두 지원)
+      const codeGsContent = [
+        '/**',
+        ' * 중학교 과학 중단원 형성평가 백엔드 (Code.gs)',
+        ' * - GAS 웹앱 직접 배포(doGet) 및 GitHub Pages 외부 연동(doPost) 동시 지원',
+        ' * - 학년-반별 시트 자동 생성, 학번 오름차순 정렬, 실시간 랭킹, 교사 대시보드 지원',
+        ' */',
+        '',
+        'const PROBLEM_SHEET_NAME = "문제";',
+        'const TEACHER_PIN = "' + activePinForGs + '"; // 교사 모드 접속 비밀번호',
+        '',
+        '/** GAS 웹앱 직접 접속 시 Index.html 렌더링 */',
+        'function doGet() {',
+        '  return HtmlService.createHtmlOutputFromFile("Index")',
+        '    .setTitle("사이언스 아레나 - 과학 중단원 형성평가")',
+        '    .addMetaTag("viewport", "width=device-width, initial-scale=1")',
+        '    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);',
+        '}',
+        '',
+        '/** GitHub Pages 등 외부 정적 호스팅에서 fetch(POST) 요청 시 JSON 응답 처리 */',
+        'function doPost(e) {',
+        '  try {',
+        '    const body = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : "{}");',
+        '    const action = body.action;',
+        '    let result = { success: false, message: "알 수 없는 요청입니다." };',
+        '',
+        '    if (action === "getInitialData") {',
+        '      result = getInitialData();',
+        '    } else if (action === "getTopScorers") {',
+        '      result = getTopScorers();',
+        '    } else if (action === "submitAssessment") {',
+        '      result = submitAssessment(body.payload);',
+        '    } else if (action === "getTeacherDashboardData") {',
+        '      result = getTeacherDashboardData(body.pin);',
+        '    }',
+        '',
+        '    return ContentService',
+        '      .createTextOutput(JSON.stringify(result))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  } catch (err) {',
+        '    return ContentService',
+        '      .createTextOutput(JSON.stringify({ success: false, message: err.message }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  }',
+        '}',
+        '',
+        '/** [편의 함수] 처음 1회 실행하면 [문제] 시트와 예시 문항을 자동으로 생성해 줍니다. */',
+        'function setupProblemSheet() {',
+        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  let sheet = ss.getSheetByName(PROBLEM_SHEET_NAME);',
+        '  if (!sheet) {',
+        '    sheet = ss.insertSheet(PROBLEM_SHEET_NAME, 0);',
+        '  }',
+        '  sheet.clear();',
+        '  const sampleData = [',
+        '    ["번호", "유형", "배점", "문제", "보기1", "보기2", "보기3", "보기4", "보기5", "정답", "해설"],',
+        '    [1, "선다형", 20, "원자가 전자를 잃거나 얻어서 전하를 띠게 된 입자를 무엇이라고 하는가?", "분자", "원소", "이온", "원자핵", "중성자", "3", "중성 원자가 전자를 잃으면 양이온(+), 얻으면 음이온(-)이 됩니다."],',
+        '    [2, "선다형", 20, "염화 나트륨 수용액과 질산 은 수용액이 반응할 때 생성되는 흰색 앙금의 화학식은?", "AgCl", "CuS", "BaSO₄", "CaCO₃", "PbI₂", "1", "염화 이온(Cl⁻)과 은 이온(Ag⁺)이 반응하여 흰색 앙금 AgCl을 생성합니다."],',
+        '    [3, "단답형", 20, "더 이상 다른 물질로 분해되지 않으며 물질을 이루는 기본 성분을 무엇이라 하는가?", "", "", "", "", "", "원소", "물질을 이루는 기본 성분은 원소, 기본 입자는 원자입니다."],',
+        '    [4, "선다형", 20, "불꽃 반응 실험 시 구리(Cu) 원소가 포함된 물질에서 나타나는 불꽃색은?", "노란색", "보라색", "빨간색", "청록색", "주황색", "4", "구리(Cu)의 불꽃 반응색은 청록색입니다."],',
+        '    [5, "단답형", 20, "산소 분자 3개를 원소 기호와 숫자를 사용하여 화학식으로 나타내시오.", "", "", "", "", "", "3O2,3O₂", "산소 분자 1개는 O₂이므로 3개는 3O₂(3O2)로 나타냅니다."]',
+        '  ];',
+        '  sheet.getRange(1, 1, sampleData.length, sampleData[0].length).setValues(sampleData);',
+        '  sheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#d1fae5");',
+        '  sheet.setFrozenRows(1);',
+        '}',
+        '',
+        '/** 1. 학생 화면 초기 접속 시 문제 목록(정답/해설 제외)과 실시간 최고 득점자 반환 */',
+        'function getInitialData() {',
+        '  try {',
+        '    const fullQuestions = readQuestionsFromSheet_();',
+        '    const safeQuestions = fullQuestions.map(function(q) {',
+        '      return {',
+        '        no: q.no,',
+        '        type: q.type,',
+        '        points: q.points,',
+        '        question: q.question,',
+        '        choices: q.choices',
+        '      };',
+        '    });',
+        '    const leaderboard = collectTopScorers_(5);',
+        '    return { success: true, questions: safeQuestions, leaderboard: leaderboard };',
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  }',
+        '}',
+        '',
+        '/** 2. 실시간 최고 득점자 폴링 조회 */',
+        'function getTopScorers() {',
+        '  try {',
+        '    return { success: true, leaderboard: collectTopScorers_(5) };',
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  }',
+        '}',
+        '',
+        '/** 3. 학생 답안 채점 + 학년-반별 시트 저장 + 학번순 정렬 + 정답 및 해설 반환 */',
+        'function submitAssessment(payload) {',
+        '  const lock = LockService.getScriptLock();',
+        '  lock.waitLock(15000);',
+        '  try {',
+        '    const questions = readQuestionsFromSheet_();',
+        '    if (questions.length === 0) {',
+        '      return { success: false, message: "[문제] 시트에 출제된 문항이 없습니다." };',
+        '    }',
+        '',
+        '    const student = payload.student;',
+        '    const answers = payload.answers || {};',
+        '    const elapsedSec = Math.max(1, Number(payload.elapsedSec) || 1);',
+        '',
+        '    let score = 0;',
+        '    let maxScore = 0;',
+        '    let correctCount = 0;',
+        '    const oxArray = [];',
+        '    const wrongQuestionNos = [];',
+        '    const studentAnswerColumns = [];',
+        '    const reviews = [];',
+        '',
+        '    questions.forEach(function(q) {',
+        '      maxScore += q.points;',
+        '      const rawUserAns = (answers[q.no] !== undefined && answers[q.no] !== null)',
+        '        ? String(answers[q.no]).trim()',
+        '        : "";',
+        '',
+        '      const acceptedAnswers = String(q.answer)',
+        '        .split(",")',
+        '        .map(function(a) { return normalizeAnswer_(a); })',
+        '        .filter(Boolean);',
+        '',
+        '      const isCorrect = rawUserAns !== "" && acceptedAnswers.indexOf(normalizeAnswer_(rawUserAns)) !== -1;',
+        '      if (isCorrect) {',
+        '        score += q.points;',
+        '        correctCount++;',
+        '        oxArray.push("O");',
+        '      } else {',
+        '        oxArray.push("X");',
+        '        wrongQuestionNos.push(q.no + "번");',
+        '      }',
+        '',
+        '      studentAnswerColumns.push(rawUserAns || "(미입력)");',
+        '      reviews.push({',
+        '        no: q.no,',
+        '        type: q.type,',
+        '        points: q.points,',
+        '        question: q.question,',
+        '        choices: q.choices,',
+        '        userAnswer: rawUserAns || "(미입력)",',
+        '        correctAnswer: String(q.answer).split(",")[0].trim(),',
+        '        isCorrect: isCorrect,',
+        '        explanation: q.explanation',
+        '      });',
+        '    });',
+        '',
+        '    const accuracyRate = Math.round((correctCount / questions.length) * 100);',
+        '    const wrongSummary = wrongQuestionNos.length > 0 ? wrongQuestionNos.join(", ") : "없음";',
+        '',
+        '    // 학년-반 시트 가져오기 (없으면 자동 생성)',
+        '    const sheetName = student.grade + "-" + student.classNum;',
+        '    const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '    let classSheet = ss.getSheetByName(sheetName);',
+        '',
+        '    const headers = [',
+        '      "학번", "학년", "반", "번호", "이름",',
+        '      "점수", "정답개수", "정답률(%)", "틀린문항",',
+        '      "소요시간(초)", "제출일시", "정오표"',
+        '    ].concat(questions.map(function(q) { return "문항" + q.no; }));',
+        '',
+        '    if (!classSheet) {',
+        '      classSheet = ss.insertSheet(sheetName);',
+        '      classSheet.getRange(1, 1, 1, headers.length).setValues([headers]);',
+        '      classSheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#e0f2fe");',
+        '      classSheet.setFrozenRows(1);',
+        '    }',
+        '',
+        '    const submittedAt = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");',
+        '    const rowData = [',
+        '      Number(student.studentId),',
+        '      Number(student.grade),',
+        '      Number(student.classNum),',
+        '      Number(student.studentNum),',
+        '      student.name,',
+        '      score,',
+        '      correctCount + "/" + questions.length,',
+        '      accuracyRate,',
+        '      wrongSummary,',
+        '      elapsedSec,',
+        '      submittedAt,',
+        '      oxArray.join("")',
+        '    ].concat(studentAnswerColumns);',
+        '',
+        '    classSheet.appendRow(rowData);',
+        '',
+        '    // 학번(1열) 기준 오름차순 자동 정렬',
+        '    const lastRow = classSheet.getLastRow();',
+        '    const lastCol = classSheet.getLastColumn();',
+        '    if (lastRow > 2) {',
+        '      classSheet.getRange(2, 1, lastRow - 1, lastCol).sort({ column: 1, ascending: true });',
+        '    }',
+        '',
+        '    SpreadsheetApp.flush();',
+        '',
+        '    return {',
+        '      success: true,',
+        '      sheetName: sheetName,',
+        '      score: score,',
+        '      maxScore: maxScore,',
+        '      correctCount: correctCount,',
+        '      totalCount: questions.length,',
+        '      accuracyRate: accuracyRate,',
+        '      elapsedSec: elapsedSec,',
+        '      reviews: reviews,',
+        '      leaderboard: collectTopScorers_(5)',
+        '    };',
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  } finally {',
+        '    lock.releaseLock();',
+        '  }',
+        '}',
+        '',
+        '/** 4. [교사 모드 전용] 비밀번호 검증 후 전 학급 학생 채점·오답·정답률 데이터 반환 */',
+        'function getTeacherDashboardData(pin) {',
+        '  if (String(pin || "").trim() !== TEACHER_PIN) {',
+        '    return { success: false, message: "비밀번호가 일치하지 않습니다." };',
+        '  }',
+        '  try {',
+        '    const questions = readQuestionsFromSheet_();',
+        '    const totalQ = questions.length;',
+        '    const maxScore = questions.reduce(function(acc, q) { return acc + q.points; }, 0);',
+        '    const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '    const sheets = ss.getSheets();',
+        '    const students = [];',
+        '',
+        '    sheets.forEach(function(sh) {',
+        '      const name = sh.getName();',
+        '      if (!/^\\d+-\\d+$/.test(name)) return;',
+        '      const lastRow = sh.getLastRow();',
+        '      const lastCol = sh.getLastColumn();',
+        '      if (lastRow < 2) return;',
+        '',
+        '      const headers = sh.getRange(1, 1, 1, lastCol).getValues()[0];',
+        '      const oxColIdx = headers.indexOf("정오표");',
+        '      const timeColIdx = headers.indexOf("소요시간(초)");',
+        '      const dateColIdx = headers.indexOf("제출일시");',
+        '      const firstAnsColIdx = oxColIdx !== -1 ? oxColIdx + 1 : 12;',
+        '',
+        '      const values = sh.getRange(2, 1, lastRow - 1, lastCol).getValues();',
+        '      values.forEach(function(r) {',
+        '        if (!r[0] || !r[4]) return;',
+        '        const oxStr = String(oxColIdx !== -1 ? r[oxColIdx] : "");',
+        '        const oxList = oxStr.split("");',
+        '        let correctCount = 0;',
+        '        const wrongQuestions = [];',
+        '        for (let i = 0; i < totalQ; i++) {',
+        '          if (oxList[i] === "O") {',
+        '            correctCount++;',
+        '          } else {',
+        '            wrongQuestions.push(questions[i] ? questions[i].no : (i + 1));',
+        '          }',
+        '        }',
+        '        const accuracyRate = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;',
+        '        const studentAnswers = r.slice(firstAnsColIdx, firstAnsColIdx + totalQ).map(function(a) {',
+        '          return String(a || "(미입력)");',
+        '        });',
+        '',
+        '        students.push({',
+        '          studentId: String(r[0]),',
+        '          grade: Number(r[1]),',
+        '          classNum: Number(r[2]),',
+        '          studentNum: Number(r[3]),',
+        '          classGroup: name,',
+        '          name: String(r[4]),',
+        '          score: Number(r[5]) || 0,',
+        '          maxScore: maxScore,',
+        '          correctCount: correctCount,',
+        '          totalQuestions: totalQ,',
+        '          accuracyRate: accuracyRate,',
+        '          wrongQuestions: wrongQuestions,',
+        '          elapsedSec: Number(timeColIdx !== -1 ? r[timeColIdx] : 0) || 0,',
+        '          submittedAt: String(dateColIdx !== -1 ? r[dateColIdx] : ""),',
+        '          oxList: oxList,',
+        '          studentAnswers: studentAnswers',
+        '        });',
+        '      });',
+        '    });',
+        '',
+        '    students.sort(function(a, b) { return Number(a.studentId) - Number(b.studentId); });',
+        '    return {',
+        '      success: true,',
+        '      questions: questions.map(function(q) {',
+        '        return {',
+        '          no: q.no,',
+        '          type: q.type,',
+        '          points: q.points,',
+        '          question: q.question,',
+        '          choices: q.choices,',
+        '          answer: String(q.answer).split(",")[0].trim()',
+        '        };',
+        '      }),',
+        '      students: students',
+        '    };',
+        '  } catch (err) {',
+        '    return { success: false, message: err.message };',
+        '  }',
+        '}',
+        '',
+        '/** [내부 함수] 문제 시트 파싱 */',
+        'function readQuestionsFromSheet_() {',
+        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  const sheet = ss.getSheetByName(PROBLEM_SHEET_NAME);',
+        '  if (!sheet) {',
+        '    throw new Error("[문제] 시트를 찾을 수 없습니다. 시트 탭 이름을 [문제]로 만들어 주세요.");',
+        '  }',
+        '  const lastRow = sheet.getLastRow();',
+        '  if (lastRow < 2) return [];',
+        '',
+        '  const data = sheet.getRange(2, 1, lastRow - 1, 11).getValues();',
+        '  const list = [];',
+        '  data.forEach(function(row, idx) {',
+        '    const questionText = String(row[3] || "").trim();',
+        '    if (!questionText) return;',
+        '    const rawChoices = [row[4], row[5], row[6], row[7], row[8]]',
+        '      .map(function(c) { return String(c || "").trim(); })',
+        '      .filter(function(c) { return c !== ""; });',
+        '',
+        '    list.push({',
+        '      no: Number(row[0]) || (idx + 1),',
+        '      type: String(row[1] || "선다형").trim(),',
+        '      points: Number(row[2]) || 10,',
+        '      question: questionText,',
+        '      choices: rawChoices,',
+        '      answer: String(row[9] || "").trim(),',
+        '      explanation: String(row[10] || "").trim()',
+        '    });',
+        '  });',
+        '  return list;',
+        '}',
+        '',
+        '/** [내부 함수] 모든 학년-반(예: 2-1, 2-3) 시트를 스캔하여 실시간 최고 득점자 추출 */',
+        'function collectTopScorers_(limitCount) {',
+        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  const sheets = ss.getSheets();',
+        '  const allRecords = [];',
+        '',
+        '  sheets.forEach(function(sh) {',
+        '    const name = sh.getName();',
+        '    if (!/^\\d+-\\d+$/.test(name)) return;',
+        '    const lastRow = sh.getLastRow();',
+        '    const lastCol = sh.getLastColumn();',
+        '    if (lastRow < 2) return;',
+        '',
+        '    const headers = sh.getRange(1, 1, 1, lastCol).getValues()[0];',
+        '    const timeColIdx = headers.indexOf("소요시간(초)");',
+        '    const dateColIdx = headers.indexOf("제출일시");',
+        '',
+        '    const rows = sh.getRange(2, 1, lastRow - 1, lastCol).getValues();',
+        '    rows.forEach(function(r) {',
+        '      if (!r[0] || !r[4]) return;',
+        '      allRecords.push({',
+        '        classGroup: name,',
+        '        studentId: String(r[0]),',
+        '        name: String(r[4]),',
+        '        score: Number(r[5]) || 0,',
+        '        elapsedSec: Number(timeColIdx !== -1 ? r[timeColIdx] : r[6]) || 9999,',
+        '        submittedAt: String(dateColIdx !== -1 ? r[dateColIdx] : "")',
+        '      });',
+        '    });',
+        '  });',
+        '',
+        '  allRecords.sort(function(a, b) {',
+        '    if (b.score !== a.score) return b.score - a.score;',
+        '    return a.elapsedSec - b.elapsedSec;',
+        '  });',
+        '',
+        '  return allRecords.slice(0, limitCount || 5);',
+        '}',
+        '',
+        '/** [내부 함수] 단답형 채점용 문자열 정규화 (공백 제거, 대소문자 및 아래첨자 통일) */',
+        'function normalizeAnswer_(val) {',
+        '  return String(val || "")',
+        '    .replace(/\\s+/g, "")',
+        '    .replace(/₀/g, "0").replace(/₁/g, "1").replace(/₂/g, "2")',
+        '    .replace(/₃/g, "3").replace(/₄/g, "4")',
+        '    .toLowerCase();',
+        '}'
+      ].join('\n');
+
+      document.getElementById('codeGsBox').value = codeGsContent;
+    }
+  </script>
+
+</body></html>
