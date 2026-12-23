@@ -5,6 +5,10 @@
   <title>중학교 과학 중단원 형성평가</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Firebase 실시간 연동 SDK (App / Auth / Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap');
     body {
@@ -24,7 +28,7 @@
       animation: pulseGlow 2.6s infinite;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-16{width:4rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-2\.5{gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-400\/30{border-color:rgb(251 191 36 / 0.3)}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-sky-400\/30{border-color:rgb(56 189 248 / 0.3)}.border-sky-400\/40{border-color:rgb(56 189 248 / 0.4)}.border-sky-400\/50{border-color:rgb(56 189 248 / 0.5)}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-sky-500\/40{border-color:rgb(14 165 233 / 0.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-sky-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/80{background-color:rgb(30 41 59 / 0.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-cyan-400{--tw-gradient-to:rgb(34 211 238 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #22d3ee var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-sky-400{--tw-gradient-to:#38bdf8 var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:0.25rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.opacity-50{opacity:0.5}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-500\/30:hover{background-color:rgb(14 165 233 / 0.3)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-300:hover{--tw-gradient-from:#6ee7b7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(110 231 183 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-sky-400:hover{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-sky-300:hover{--tw-gradient-to:#7dd3fc var(--tw-gradient-to-position)}.hover\:to-emerald-300:hover{--tw-gradient-to:#6ee7b7 var(--tw-gradient-to-position)}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-sky-400:focus{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:h-20{height:5rem}.sm\:w-20{width:5rem}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.ml-1{margin-left:0.25rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-16{width:4rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-2\.5{gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-800 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-400\/30{border-color:rgb(251 191 36 / 0.3)}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-rose-400\/40{border-color:rgb(251 113 133 / 0.4)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-sky-400\/30{border-color:rgb(56 189 248 / 0.3)}.border-sky-400\/40{border-color:rgb(56 189 248 / 0.4)}.border-sky-400\/50{border-color:rgb(56 189 248 / 0.5)}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-sky-500\/40{border-color:rgb(14 165 233 / 0.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-rose-500\/10{background-color:rgb(244 63 94 / 0.1)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-sky-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/80{background-color:rgb(30 41 59 / 0.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-cyan-400{--tw-gradient-to:rgb(34 211 238 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #22d3ee var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-sky-400{--tw-gradient-to:#38bdf8 var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:0.25rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.opacity-50{opacity:0.5}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-500\/30:hover{background-color:rgb(14 165 233 / 0.3)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-300:hover{--tw-gradient-from:#6ee7b7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(110 231 183 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-sky-400:hover{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-sky-300:hover{--tw-gradient-to:#7dd3fc var(--tw-gradient-to-position)}.hover\:to-emerald-300:hover{--tw-gradient-to:#6ee7b7 var(--tw-gradient-to-position)}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-sky-400:focus{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:h-20{height:5rem}.sm\:w-20{width:5rem}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <!-- 상단 헤더 -->
   <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
@@ -37,7 +41,7 @@
           <h1 id="quizTitleDisplay" class="font-black text-base sm:text-lg text-white">중학교 과학 중단원 형성평가</h1>
           <div class="flex items-center gap-2 text-xs text-slate-400">
             <span id="modeBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">학생 모드</span>
-            <span id="syncStatusText" class="text-slate-400">로컬 저장 모드</span>
+            <span id="syncStatusText" class="text-emerald-400 font-bold">🟢 실시간 클라우드 연동 중 (science-quiz-59685)</span>
           </div>
         </div>
       </div>
@@ -142,11 +146,11 @@
         <div id="missionReadyStatusBox" class="grid grid-cols-3 gap-3">
           <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 text-center">
             <div class="text-[11px] text-slate-400">총 미션 스테이지</div>
-            <div id="briefingQuestionCount" class="text-xl sm:text-2xl font-black text-sky-300 font-hud mt-0.5">3 STAGE</div>
+            <div id="briefingQuestionCount" class="text-xl sm:text-2xl font-black text-sky-300 font-hud mt-0.5">5 STAGE</div>
           </div>
           <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 text-center">
             <div class="text-[11px] text-slate-400">총 획득 가능 점수</div>
-            <div id="briefingTotalPoints" class="text-xl sm:text-2xl font-black text-emerald-300 font-hud mt-0.5">30 PTS</div>
+            <div id="briefingTotalPoints" class="text-xl sm:text-2xl font-black text-emerald-300 font-hud mt-0.5">100 PTS</div>
           </div>
           <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 text-center">
             <div class="text-[11px] text-slate-400">타이머 상태</div>
@@ -191,7 +195,7 @@
         <div id="briefingLaunchArea" class="pt-1">
           <button type="button" onclick="launchMissionQuiz()" class="mission-glow w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 hover:from-sky-400 hover:to-emerald-300 text-slate-950 font-black text-base sm:text-lg shadow-xl transition flex items-center justify-center gap-3">
             <i class="fa-solid fa-rocket text-xl"></i>
-            <span>미션 출격! 형성평가 창 열기 (3문항 · 타이머 시작)</span>
+            <span>미션 출격! 형성평가 창 열기 (5문항 · 타이머 시작)</span>
           </button></div>
       </div>
 
@@ -311,7 +315,180 @@
     </section>
 
     <!-- 교사 모드 -->
-    
+    <section id="teacherView" class="space-y-6 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchTeacherTab('results')" id="tab-results" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 font-bold text-sm">
+            1. 실시간 결과 · 오답 분석
+          </button>
+          <button type="button" onclick="switchTeacherTab('questions')" id="tab-questions" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 font-bold text-sm">
+            2. 문제 제작 · 붙여넣기
+          </button>
+          <button type="button" onclick="switchTeacherTab('deploy')" id="tab-deploy" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 font-black text-sm">
+            3. Firebase · 배포 파일 생성
+          </button>
+        </div>
+        <button type="button" onclick="exitTeacherMode()" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">
+          학생 화면으로 나가기
+        </button>
+      </div>
+
+      <!-- 탭 1: 결과 -->
+      <div id="panel-results" class="space-y-5 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="classFilterTabs" class="flex flex-wrap gap-2">
+        <button type="button" onclick="setClassFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950">
+          전체 학급
+        </button>
+      </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportBackupXls()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+              학급별 시트 백업(.xls)
+            </button>
+            <button type="button" onclick="clearResultsWithBackup()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">
+              백업 후 결과 초기화
+            </button>
+          </div>
+        </div>
+
+        <div id="questionStatsBox" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2"><p class="text-xs text-slate-400">문항별 정답률 통계가 아직 없습니다.</p></div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-800/80 text-slate-300 text-xs">
+              <tr>
+                <th class="px-4 py-3">학급</th>
+                <th class="px-4 py-3">학번</th>
+                <th class="px-4 py-3">이름</th>
+                <th class="px-4 py-3">점수</th>
+                <th class="px-4 py-3">정답수</th>
+                <th class="px-4 py-3">정답률</th>
+                <th class="px-4 py-3">소요시간</th>
+                <th class="px-4 py-3">틀린 문항</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 탭 2: 문제 제작 -->
+      <div id="panel-questions" class="space-y-4 bg-slate-900 border border-slate-800 rounded-2xl p-5 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-black text-white">엑셀 / 스프레드시트 붙여넣기</h3>
+            <p class="text-xs text-slate-400">형식: 유형(선다형/단답형) | 배점 | 문제 | 보기1 | 보기2 | 보기3 | 보기4 | 보기5 | 정답 | 해설</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyHeaderRow()" class="px-3 py-2 rounded-xl bg-slate-800 text-xs font-bold border border-slate-700">
+              열 제목 복사
+            </button>
+            <button type="button" onclick="loadCurrentQuestionsToEditor()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 text-sky-300">
+              현재 등록 문항 불러오기
+            </button>
+            <button type="button" onclick="parseAndSaveQuestions()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black">
+              문항 적용 및 클라우드 실시간 배포
+            </button>
+          </div>
+        </div>
+        <textarea id="pasteQuestionsInput" rows="10" placeholder="여기에 엑셀이나 표에서 복사한 문항을 붙여넣기(Ctrl+V) 하세요." class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs sm:text-sm text-slate-100 font-mono"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="questionSaveMsg" class="text-xs text-emerald-400 font-bold">✅ 5개 새 문항이 Firebase 클라우드에 실시간 배포되었습니다! (GitHub 학생 주소에 즉시 반영됨)</div>
+          <div id="currentLiveQuestionBadge" class="text-xs text-slate-400">현재 적용된 문항: 5개 (클라우드 동기화됨)</div>
+        </div>
+        <!-- permission-denied 발생 시 즉시 해결 가이드 박스 -->
+        <div id="permissionFixBox" class="hidden rounded-2xl bg-rose-500/10 border border-rose-400/40 p-4 space-y-3 text-xs">
+          <div class="font-black text-rose-300 text-sm">
+            <i class="fa-solid fa-unlock-keyhole mr-1"></i> 30초 해결: Firebase [규칙(Rules)]을 새 경로로 교체해 주세요!
+          </div>
+          <p class="text-slate-200 leading-relaxed">
+            파이어베이스 프로젝트의 보안 규칙이 기본 잠금(<code class="text-amber-300">if false</code>)이거나 이전 컬렉션 이름으로 되어 있어 저장이 차단되었습니다. 아래 <strong>1 → 2 → 3번 버튼</strong>을 순서대로 눌러주세요.
+          </p>
+          <pre class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto font-mono">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /science_assessment_config/{docId} {
+      allow read, write: if true;
+    }
+    match /science_assessment_results/{docId} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyFirestoreRules()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black">
+              1. 위 보안 규칙 복사하기
+            </button>
+            <button type="button" onclick="openFirebaseRulesConsole()" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black">
+              2. 내 Firebase [규칙] 탭 바로 열기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+            <button type="button" onclick="retryCloudQuestionSync()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">
+              3. [게시] 완료 후 다시 클라우드 배포
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 3: 배포 -->
+      <div id="panel-deploy" class="space-y-4 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-black text-white">Firebase 실시간 연동 설정 및 학생모드 배포용 index.html 생성</h3>
+          <span id="deployCloudBadge" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">실시간 연동 성공 (science-quiz-59685)</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          아래 칸에 Firebase의 <code class="text-sky-300">firebaseConfig</code> 코드를 붙여넣고 <strong class="text-emerald-300">[1. Firebase 실시간 연결 저장·테스트]</strong>가 초록색 연결 성공으로 뜨면, <strong class="text-amber-300">[GitHub 학생모드 index.html]</strong>을 만들어 GitHub에 <strong class="text-white">딱 1번만</strong> 올려주세요. 그 이후부터는 GitHub 수정 없이 2번 탭에서 새 문항만 저장하면 학생 화면에 즉시 반영됩니다!
+        </p>
+        <textarea id="firebaseConfigInput" rows="7" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, authDomain: &quot;...&quot;, projectId: &quot;...&quot;, appId: &quot;...&quot; };" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs text-slate-100 font-mono"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">
+            1. Firebase 실시간 연결 저장·테스트
+          </button>
+          <button type="button" onclick="copyFirestoreRules()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm">
+            Firestore 보안 규칙 복사
+          </button>
+          <button type="button" onclick="openFirebaseRulesConsole()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-500/40 text-sky-300 font-bold text-xs sm:text-sm">
+            내 Firebase [규칙] 페이지 열기
+          </button>
+          <button type="button" onclick="downloadDeployHtml()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm">
+            2. 학생모드 index.html 다운로드
+          </button>
+          <button type="button" onclick="copyDeployHtml()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm">
+            <i class="fa-solid fa-copy mr-1"></i> GitHub 학생모드 index.html 코드 복사
+          </button>
+        </div>
+        <div id="deployMsg" class="text-xs text-emerald-400 font-bold">✅ Firebase(science-quiz-59685) 실시간 연동 완료! 이제 아래 [학생모드 index.html]을 생성해 GitHub에 딱 1번만 업데이트해 주세요.</div>
+
+        <!-- GitHub Pages 고정 주소 연결 섹션 -->
+        <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-brands fa-github text-slate-200"></i>
+              GitHub Pages 고정 주소 연결 · 영구 재사용
+            </h4>
+            <a id="githubPagesLink" href="https://ydplus1003-spec.github.io/science-quiz/" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline">
+              GitHub Pages 안내 열기
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="githubOwnerInput" type="text" placeholder="GitHub 아이디 (예: kim-teacher)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+            <input id="githubRepoInput" type="text" placeholder="저장소 이름 (예: science-quiz)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+            <button type="button" onclick="saveGithubPagesUrl()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white">
+              고정 주소 저장·연결
+            </button>
+          </div>
+          <div id="githubConnectedUrlBox" class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3">연결됨: <a href="https://ydplus1003-spec.github.io/science-quiz/" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold underline">https://ydplus1003-spec.github.io/science-quiz/</a></div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            최초 1회만 다운로드한 <code class="text-sky-300">index.html</code>을 GitHub 저장소에 올리고 Pages를 켜두면, 이후 새 단원·새 학기에는 1번 탭에서 백업·초기화 후 2번 탭에서 새 문항만 저장해 같은 주소로 재사용할 수 있습니다.
+          </p>
+          <div class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs text-amber-100 space-y-1">
+            <div class="font-bold text-amber-300">404 오류가 뜰 때 점검할 것</div>
+            <div>1. 저장소 최상단(루트)에 파일명이 정확히 <code class="text-white">index.html</code>인지 확인</div>
+            <div>2. GitHub <span class="font-bold">Settings &gt; Pages</span>에서 브랜치(<code class="text-white">main</code>)와 폴더(<code class="text-white">/ (root)</code>) 저장 후 Actions 완료 대기</div>
+            <div>3. 프로젝트 저장소는 <code class="text-white">https://아이디.github.io/저장소이름/</code> 주소로 접속</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 비밀번호 모달 -->
@@ -329,24 +506,33 @@
   </div>
 
   <!-- 토스트 메시지 -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 bg-slate-800 border border-sky-400/50 text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-bold hidden">설정이 저장되었습니다.</div>
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 bg-slate-800 border border-sky-400/50 text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-bold hidden">Firebase 실시간 연동 성공!</div>
 
   <script>
     // 2005 SHA-256 해시 (평문 비밀번호 미노출)
     const TEACHER_PW_HASH = '1b4f0e9851971998e732078544c96b36c3d01cedf7abb3323081c4a1d3f3c598';
     const STORAGE_KEYS = {
       questions: 'sci_quiz_questions_v1',
+      questionsUpdatedAt: 'sci_quiz_questions_updated_v1',
       results: 'sci_quiz_results_v1',
       firebaseConfig: 'sci_quiz_fb_config_v1',
       githubPages: 'sci_quiz_github_pages_v1'
     };
 
-        // GitHub 학생모드 배포용 내장 데이터 (새 단원 문항 반영)
-    const EMBEDDED_STUDENT_QUESTIONS = [{"type":"선다형","points":10,"prompt":"오늘 강의는 몇차시 수업일까요?","options":["1","2","3","4","5"],"answer":"3","explanation":""},{"type":"단답형","points":10,"prompt":"오늘 강의 제목은 OOOOO으로 설계하는 학생 주도 가상실험실과 데이터 기반 맞춤형 평가","options":[],"answer":"바이브코딩","explanation":""},{"type":"단답형","points":10,"prompt":"강의자의 이름은?","options":[],"answer":"정영도","explanation":""}];
+    const CLOUD_PATHS = {
+      quizCollection: 'science_assessment_config',
+      quizDoc: 'current_unit_quiz',
+      resultsCollection: 'science_assessment_results'
+    };
+
+        // GitHub 학생모드 배포용 초기 데이터 (Firebase 실시간 클라우드 문항이 항상 최우선 적용됨)
+    const EMBEDDED_STUDENT_QUESTIONS = [{"type":"객관식","points":20,"prompt":"세상에서 가장 지루한 중학교는?","options":["방학중","수업중","로딩중","통화중","공사중"],"answer":"3","explanation":"게임이나 영상이 켜지지 않고 계속 '로딩 중'일 때가 가장 지루하기 때문입니다."},{"type":"객관식","points":20,"prompt":"화장실에서 막 나온 사람은 어느 나라 사람일까요?","options":["한국 사람","일본 사람","미국 사람","중국 사람","영국 사람"],"answer":"2","explanation":"화장실에서 '일(볼일)을 본 사람'이기 때문에 '일본 사람'입니다."},{"type":"객관식","points":20,"prompt":"조선시대 왕이 궁궐에 들어가기 싫을 때 하는 말은?","options":["궁시렁","궁서체","궁합","궁전","궁예"],"answer":"1","explanation":"'궁(궐) 싫어'를 빠르게 발음하면 '궁시렁'이 됩니다."},{"type":"객관식","points":20,"prompt":"'개가 사람을 가르친다'를 네 글자로 줄이면 무엇일까요?","options":["개과천선","견마지로","동문서답","개인지도","일석이조"],"answer":"4","explanation":"개(犬)가 사람 인(人)을 지도(指導)한다는 뜻으로 '개인지도'가 됩니다."},{"type":"객관식","points":20,"prompt":"세상에서 가장 억울한 도형은 무엇일까요?","options":["삼각형","정사각형","마름모","사다리꼴","원통"],"answer":"5","explanation":"너무 억울하고 분해서 '원통(원기둥/원통하다)'하다는 말에서 나온 언어유희입니다."}];
+    const EMBEDDED_QUESTIONS_UPDATED_AT = 1797986199277;
     const EMBEDDED_FIREBASE_CONFIG = "const firebaseConfig = {\n  apiKey: \"AIzaSyAXtkpveLS_dtSnekbI2fQv2rrq8U4Ybe0\",\n  authDomain: \"science-quiz-59685.firebaseapp.com\",\n  projectId: \"science-quiz-59685\",\n  storageBucket: \"science-quiz-59685.firebasestorage.app\",\n  messagingSenderId: \"974793311474\",\n  appId: \"1:974793311474:web:6a3ed1386b67b38dfa3c6b\"\n};";
     window.__FORCE_STUDENT_DEPLOY_MODE = true;
 let state = {
       questions: [],
+      questionsUpdatedAt: 0,
       results: [],
       selectedClass: 'ALL',
       lastSubmission: null,
@@ -361,11 +547,16 @@ let state = {
       missionViewMode: 'stage', // 'stage' | 'all'
       answers: {},
       activeAgent: null,
-      sfxEnabled: true
+      sfxEnabled: true,
+      cloudConnected: false,
+      cloudProjectId: ''
     };
 
     let __quizTimerInterval = null;
     let __audioCtx = null;
+    let __fbDb = null;
+    let __unsubQuiz = null;
+    let __unsubResults = null;
 
     function playMissionSfx(type) {
       if (!state.sfxEnabled) return;
@@ -374,8 +565,8 @@ let state = {
         if (!AudioContextClass) return;
         if (!__audioCtx) __audioCtx = new AudioContextClass();
         if (__audioCtx.state === 'suspended') __audioCtx.resume();
-        const now = __audioCtx.currentTime;
 
+        const now = __audioCtx.currentTime;
         const makeTone = (freq, startOffset, duration, wave = 'sine', gainVal = 0.06) => {
           const osc = __audioCtx.createOscillator();
           const gain = __audioCtx.createGain();
@@ -461,29 +652,278 @@ let state = {
 
     function loadStorage() {
       try {
-        if (Array.isArray(EMBEDDED_STUDENT_QUESTIONS) && EMBEDDED_STUDENT_QUESTIONS.length > 0) {
-          state.questions = EMBEDDED_STUDENT_QUESTIONS;
-          localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(state.questions));
-        } else {
-          const qRaw = localStorage.getItem(STORAGE_KEYS.questions);
-          if (qRaw) state.questions = JSON.parse(qRaw) || [];
+        const embeddedRawFb = (typeof EMBEDDED_FIREBASE_CONFIG === 'string' && EMBEDDED_FIREBASE_CONFIG.trim())
+          ? EMBEDDED_FIREBASE_CONFIG.trim()
+          : '';
+        let fbRaw = localStorage.getItem(STORAGE_KEYS.firebaseConfig) || '';
+        if (embeddedRawFb && !fbRaw) {
+          fbRaw = embeddedRawFb;
+          localStorage.setItem(STORAGE_KEYS.firebaseConfig, embeddedRawFb);
         }
+
+        const qRaw = localStorage.getItem(STORAGE_KEYS.questions);
+        const localUpdatedAt = Number(localStorage.getItem(STORAGE_KEYS.questionsUpdatedAt) || 0);
+        const embeddedQuestions = (typeof EMBEDDED_STUDENT_QUESTIONS !== 'undefined' && Array.isArray(EMBEDDED_STUDENT_QUESTIONS))
+          ? EMBEDDED_STUDENT_QUESTIONS
+          : [];
+        const embeddedUpdatedAt = (typeof EMBEDDED_QUESTIONS_UPDATED_AT === 'number')
+          ? EMBEDDED_QUESTIONS_UPDATED_AT
+          : 0;
+
+        if (qRaw && localUpdatedAt >= embeddedUpdatedAt) {
+          state.questions = JSON.parse(qRaw) || [];
+          state.questionsUpdatedAt = localUpdatedAt;
+        } else if (embeddedQuestions.length > 0) {
+          state.questions = embeddedQuestions;
+          state.questionsUpdatedAt = embeddedUpdatedAt;
+        } else if (qRaw) {
+          state.questions = JSON.parse(qRaw) || [];
+          state.questionsUpdatedAt = localUpdatedAt;
+        }
+
         const rRaw = localStorage.getItem(STORAGE_KEYS.results);
         if (rRaw) state.results = JSON.parse(rRaw) || [];
-        if (EMBEDDED_FIREBASE_CONFIG) {
-          localStorage.setItem(STORAGE_KEYS.firebaseConfig, EMBEDDED_FIREBASE_CONFIG);
-        }
+
+        const fbInput = document.getElementById('firebaseConfigInput');
+        if (fbRaw && fbInput) fbInput.value = fbRaw;
+        updateLiveQuestionCountBadge();
       } catch (err) {
-        console.warn('배포용 문항을 불러오는 중 오류가 발생했습니다.', err);
+        console.warn('저장된 데이터를 불러오는 중 오류가 발생했습니다.', err);
       }
     }
 
     function saveStorage() {
       try {
         localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(state.questions));
+        localStorage.setItem(STORAGE_KEYS.questionsUpdatedAt, String(state.questionsUpdatedAt || Date.now()));
         localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(state.results));
+        updateLiveQuestionCountBadge();
       } catch (err) {
         console.warn('데이터 저장 중 오류가 발생했습니다.', err);
+      }
+    }
+
+    function updateLiveQuestionCountBadge() {
+      const badge = document.getElementById('currentLiveQuestionBadge');
+      if (badge) {
+        badge.textContent = `현재 적용된 문항: ${state.questions.length}개 ${state.cloudConnected ? '(클라우드 동기화됨)' : '(로컬 저장)'}`;
+      }
+    }
+
+    function parseFirebaseConfigText(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) return null;
+      try {
+        if (text.startsWith('{') && text.endsWith('}')) {
+          const parsed = JSON.parse(text);
+          if (parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (_) {
+        // JS 객체 리터럴 형식은 아래 정규식으로 추출
+      }
+      const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+      const cfg = {};
+      keys.forEach((k) => {
+        const re = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+        const m = text.match(re);
+        if (m && m[1]) cfg[k] = m[1].trim();
+      });
+      if (cfg.apiKey && cfg.projectId) return cfg;
+      return null;
+    }
+
+    function setCloudSyncUi(status, detailMsg = '') {
+      const syncText = document.getElementById('syncStatusText');
+      const deployBadge = document.getElementById('deployCloudBadge');
+      const warningBox = document.getElementById('cloudWarningBanner');
+
+      if (status === 'connected') {
+        state.cloudConnected = true;
+        if (syncText) {
+          syncText.textContent = `🟢 실시간 클라우드 연동 중 (${state.cloudProjectId})`;
+          syncText.className = 'text-emerald-400 font-bold';
+        }
+        if (deployBadge) {
+          deployBadge.textContent = `실시간 연동 성공 (${state.cloudProjectId})`;
+          deployBadge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold';
+        }
+        if (warningBox) warningBox.classList.add('hidden');
+      } else if (status === 'error') {
+        state.cloudConnected = false;
+        if (syncText) {
+          syncText.textContent = '🟠 클라우드 연동 오류 (점검 필요)';
+          syncText.className = 'text-amber-400 font-bold';
+        }
+        if (deployBadge) {
+          deployBadge.textContent = '연동 오류 확인 필요';
+          deployBadge.className = 'text-xs px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 font-bold';
+        }
+        if (warningBox && detailMsg) {
+          warningBox.classList.remove('hidden');
+          warningBox.innerHTML = `
+            <div class="bg-rose-500/15 border border-rose-400/40 rounded-2xl p-4 text-xs text-rose-200 space-y-2">
+              <div class="font-black text-rose-300"><i class="fa-solid fa-circle-exclamation mr-1"></i>Firebase 실시간 동기화 점검 안내</div>
+              <div>${escapeHtml(detailMsg)}</div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="copyFirestoreRules()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black">보안 규칙 복사</button>
+                <button type="button" onclick="openFirebaseRulesConsole()" class="px-3 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-black">내 Firebase [규칙] 탭 열기</button>
+                <button type="button" onclick="retryCloudQuestionSync()" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-black">게시 완료 후 재시도</button>
+              </div>
+            </div>`;
+        }
+      } else {
+        state.cloudConnected = false;
+        if (syncText) {
+          syncText.textContent = '로컬 단독 모드 (Firebase 미연결)';
+          syncText.className = 'text-slate-400';
+        }
+        if (deployBadge) {
+          deployBadge.textContent = 'Firebase 설정 미입력';
+          deployBadge.className = 'text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-bold';
+        }
+      }
+      updateLiveQuestionCountBadge();
+    }
+
+    async function initFirebaseSync() {
+      const rawText = (
+        document.getElementById('firebaseConfigInput')?.value ||
+        localStorage.getItem(STORAGE_KEYS.firebaseConfig) ||
+        (typeof EMBEDDED_FIREBASE_CONFIG === 'string' ? EMBEDDED_FIREBASE_CONFIG : '')
+      ).trim();
+
+      const cfg = parseFirebaseConfigText(rawText);
+      if (!cfg) {
+        setCloudSyncUi('local');
+        return false;
+      }
+      if (typeof firebase === 'undefined' || !firebase.firestore) {
+        setCloudSyncUi('error', 'Firebase SDK를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+        return false;
+      }
+
+      try {
+        if (__unsubQuiz) { __unsubQuiz(); __unsubQuiz = null; }
+        if (__unsubResults) { __unsubResults(); __unsubResults = null; }
+
+        let app;
+        if (!firebase.apps.length) {
+          app = firebase.initializeApp(cfg);
+        } else {
+          const existing = firebase.app();
+          if (existing.options?.projectId === cfg.projectId && existing.options?.apiKey === cfg.apiKey) {
+            app = existing;
+          } else {
+            await existing.delete();
+            app = firebase.initializeApp(cfg);
+          }
+        }
+
+        state.cloudProjectId = cfg.projectId;
+        __fbDb = app.firestore();
+
+        // 익명 인증 시도 (익명 인증이 꺼져 있어도 Firestore 규칙이 열려 있으면 그대로 작동하도록 비차단 처리)
+        try {
+          if (firebase.auth && !firebase.auth().currentUser) {
+            await firebase.auth().signInAnonymously();
+          }
+        } catch (authErr) {
+          console.warn('Firebase 익명 로그인 경고 (Firestore 직접 연결 계속 진행):', authErr?.code || authErr);
+        }
+
+        // 1) 실시간 문항 구독 (교사가 2번 탭에서 새 단원 문항을 저장하면 모든 학생 화면에 즉시 반영!)
+        __unsubQuiz = __fbDb
+          .collection(CLOUD_PATHS.quizCollection)
+          .doc(CLOUD_PATHS.quizDoc)
+          .onSnapshot(
+            (docSnap) => {
+              setCloudSyncUi('connected');
+              if (docSnap.exists) {
+                const data = docSnap.data() || {};
+                if (Array.isArray(data.questions)) {
+                  state.questions = data.questions;
+                  state.questionsUpdatedAt = Number(data.updatedAt) || Date.now();
+                  localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(state.questions));
+                  localStorage.setItem(STORAGE_KEYS.questionsUpdatedAt, String(state.questionsUpdatedAt));
+                  updateLiveQuestionCountBadge();
+                  // 학생이 대기실(briefing)에 있을 때 새 문항 수와 출격 버튼을 즉시 갱신
+                  if (!state.isTeacher && state.missionPhase === 'briefing') {
+                    renderStudentQuiz();
+                  }
+                }
+              }
+            },
+            (err) => {
+              const host = window.location.hostname || '현재 도메인';
+              let reason = `Firestore 읽기 권한 오류 (${err.code || err.message}). Firebase 콘솔 > Firestore Database > [규칙] 탭에 보안 규칙을 붙여넣고 [게시]해 주세요.`;
+              if (String(err.code).includes('permission-denied')) {
+                reason = `Firestore 보안 규칙에서 접근이 거부되었습니다. 3번 탭의 [Firestore 보안 규칙 복사] 버튼을 눌러 Firebase 콘솔 > Firestore Database > [규칙]에 붙여넣고 [게시]를 눌러주세요. (도메인: ${host})`;
+              }
+              setCloudSyncUi('error', reason);
+            }
+          );
+
+        // 2) 실시간 제출 결과 구독 (TOP 3 명예의 전당 & 교사 성적표 실시간 갱신)
+        __unsubResults = __fbDb
+          .collection(CLOUD_PATHS.resultsCollection)
+          .onSnapshot(
+            (snap) => {
+              const cloudResults = [];
+              snap.forEach((doc) => {
+                const d = doc.data();
+                if (d && d.name) cloudResults.push({ ...d, id: doc.id });
+              });
+              state.results = cloudResults;
+              localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(state.results));
+              renderTopScorer();
+              if (state.isTeacher) renderTeacherDashboard();
+            },
+            (err) => {
+              console.warn('결과 컬렉션 구독 오류:', err);
+            }
+          );
+
+        return true;
+      } catch (err) {
+        setCloudSyncUi('error', `Firebase 초기화 실패: ${err.message || err}`);
+        return false;
+      }
+    }
+
+    async function syncQuestionsToCloud(questionsArray) {
+      if (!__fbDb) {
+        await initFirebaseSync();
+      }
+      if (!__fbDb) return { ok: false, reason: 'no_config' };
+      try {
+        const updatedAt = Date.now();
+        await __fbDb
+          .collection(CLOUD_PATHS.quizCollection)
+          .doc(CLOUD_PATHS.quizDoc)
+          .set({
+            questions: questionsArray,
+            updatedAt,
+            updatedAtText: new Date().toLocaleString('ko-KR')
+          });
+        state.questionsUpdatedAt = updatedAt;
+        setCloudSyncUi('connected');
+        return { ok: true };
+      } catch (err) {
+        setCloudSyncUi('error', `새 문항 클라우드 저장 실패 (${err.code || err.message}). Firestore [규칙] 게시 여부를 확인하세요.`);
+        return { ok: false, reason: err.code || err.message };
+      }
+    }
+
+    async function pushStudentResultToCloud(record) {
+      if (!__fbDb) await initFirebaseSync();
+      if (!__fbDb) return;
+      try {
+        await __fbDb
+          .collection(CLOUD_PATHS.resultsCollection)
+          .doc(String(record.id))
+          .set(record);
+      } catch (err) {
+        console.warn('학생 제출 결과 클라우드 전송 실패 (로컬에는 저장됨):', err);
       }
     }
 
@@ -1091,6 +1531,7 @@ let state = {
       state.lastSubmission = record;
       state.missionPhase = 'result';
       saveStorage();
+      pushStudentResultToCloud(record);
       renderTopScorer();
       playMissionSfx('clear');
       showStudentResult(record);
@@ -1260,7 +1701,32 @@ let state = {
       showToast('엑셀 열 제목(10칸)이 복사되었습니다.');
     }
 
-    function parseAndSaveQuestions() {
+    function loadCurrentQuestionsToEditor() {
+      if (!state.questions.length) {
+        showToast('현재 등록된 문항이 없습니다.');
+        return;
+      }
+      const lines = state.questions.map((q) => {
+        const opts = Array.isArray(q.options) ? q.options : [];
+        return [
+          q.type || '선다형',
+          q.points || 10,
+          q.prompt || '',
+          opts[0] || '',
+          opts[1] || '',
+          opts[2] || '',
+          opts[3] || '',
+          opts[4] || '',
+          q.answer || '',
+          q.explanation || ''
+        ].join('\t');
+      });
+      const input = document.getElementById('pasteQuestionsInput');
+      if (input) input.value = lines.join('\n');
+      showToast(`현재 등록된 ${state.questions.length}개 문항을 편집창에 불러왔습니다.`);
+    }
+
+    async function parseAndSaveQuestions() {
       const raw = document.getElementById('pasteQuestionsInput').value.trim();
       if (!raw) {
         showToast('붙여넣은 문항이 없습니다.');
@@ -1278,34 +1744,152 @@ let state = {
         const explanation = (cols[9] || '').trim();
         parsed.push({ type, points, prompt, options, answer, explanation });
       }
+      if (!parsed.length) {
+        showToast('형식에 맞는 문항을 찾지 못했습니다. 탭(열) 구분을 확인해 주세요.');
+        return;
+      }
+
       state.questions = parsed;
+      state.questionsUpdatedAt = Date.now();
       saveStorage();
-      document.getElementById('questionSaveMsg').textContent = `${parsed.length}개 문항이 저장되었습니다.`;
       renderStudentQuiz();
-      showToast(`${parsed.length}개 문항 적용 완료`);
+
+      const msgEl = document.getElementById('questionSaveMsg');
+      if (msgEl) msgEl.textContent = `${parsed.length}개 문항 로컬 적용 완료 · 클라우드 동기화 중...`;
+
+      const syncRes = await syncQuestionsToCloud(parsed);
+      const fixBox = document.getElementById('permissionFixBox');
+      if (syncRes.ok) {
+        if (fixBox) fixBox.classList.add('hidden');
+        if (msgEl) {
+          msgEl.className = 'text-xs text-emerald-400 font-bold';
+          msgEl.textContent = `✅ ${parsed.length}개 새 문항이 Firebase 클라우드에 실시간 배포되었습니다! (GitHub 학생 주소에 즉시 반영됨)`;
+        }
+        showToast(`새 문항 ${parsed.length}개 클라우드 실시간 배포 완료!`);
+      } else if (syncRes.reason === 'no_config') {
+        if (fixBox) fixBox.classList.add('hidden');
+        if (msgEl) {
+          msgEl.className = 'text-xs text-amber-300 font-bold';
+          msgEl.textContent = `⚠️ ${parsed.length}개 문항이 이 브라우저에만 저장되었습니다. GitHub 주소에도 자동 반영하려면 [3. Firebase · 배포 파일 생성] 탭에서 Firebase 설정을 먼저 연결해 주세요.`;
+        }
+        showToast(`${parsed.length}개 문항 로컬 저장됨 (Firebase 미연결)`);
+      } else {
+        if (fixBox && String(syncRes.reason).includes('permission-denied')) {
+          fixBox.classList.remove('hidden');
+        }
+        if (msgEl) {
+          msgEl.className = 'text-xs text-rose-400 font-bold';
+          msgEl.textContent = `❌ 클라우드 전송 실패 (${syncRes.reason}). 아래 1 → 2 → 3번 버튼으로 보안 규칙을 게시해 주세요.`;
+        }
+        showToast('클라우드 저장 실패 — 아래 보안 규칙 게시 버튼을 눌러주세요.');
+      }
+    }
+
+    function openFirebaseRulesConsole() {
+      const rawText = (
+        document.getElementById('firebaseConfigInput')?.value ||
+        localStorage.getItem(STORAGE_KEYS.firebaseConfig) ||
+        ''
+      ).trim();
+      const cfg = parseFirebaseConfigText(rawText);
+      const projectId = state.cloudProjectId || cfg?.projectId || '';
+      const targetUrl = projectId
+        ? `https://console.firebase.google.com/project/${encodeURIComponent(projectId)}/firestore/rules`
+        : 'https://console.firebase.google.com/';
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    async function retryCloudQuestionSync() {
+      await initFirebaseSync();
+      if (!state.questions.length) {
+        showToast('전송할 문항을 먼저 입력해 주세요.');
+        return;
+      }
+      const res = await syncQuestionsToCloud(state.questions);
+      const msgEl = document.getElementById('questionSaveMsg');
+      const fixBox = document.getElementById('permissionFixBox');
+      if (res.ok) {
+        if (fixBox) fixBox.classList.add('hidden');
+        if (msgEl) {
+          msgEl.className = 'text-xs text-emerald-400 font-bold';
+          msgEl.textContent = `✅ ${state.questions.length}개 문항이 Firebase 클라우드에 정상 배포되었습니다!`;
+        }
+        showToast('보안 규칙 확인 완료! 클라우드 실시간 배포 성공!');
+      } else {
+        showToast(`아직 권한이 거부됩니다 (${res.reason}). Firebase에서 [게시] 버튼을 눌렀는지 확인해 주세요.`);
+      }
     }
 
     function exportBackupXls() {
-      const rows = state.results.map(r => `<tr><td>${escapeHtml(r.classKey)}</td><td>${r.number}</td><td>${escapeHtml(r.name)}</td><td>${r.score}</td><td>${r.accuracy}%</td></tr>`).join('');
-      const xls = `<meta charset="UTF-8"><table border="1"><tr><th>학급</th><th>번호</th><th>이름</th><th>점수</th><th>정답률</th></tr>${rows}</table>`;
+      const rows = state.results.map(r => `<tr><td>${escapeHtml(r.classKey)}</td><td>${r.number}</td><td>${escapeHtml(r.name)}</td><td>${r.score}</td><td>${r.accuracy}%</td><td>${formatDuration(r.elapsedSeconds || 0)}</td><td>${escapeHtml((r.wrongNums || []).join(', '))}</td></tr>`).join('');
+      const qRows = state.questions.map(q => {
+        const opts = Array.isArray(q.options) ? q.options : [];
+        return `<tr><td>${escapeHtml(q.type)}</td><td>${q.points}</td><td>${escapeHtml(q.prompt)}</td><td>${escapeHtml(opts[0] || '')}</td><td>${escapeHtml(opts[1] || '')}</td><td>${escapeHtml(opts[2] || '')}</td><td>${escapeHtml(opts[3] || '')}</td><td>${escapeHtml(opts[4] || '')}</td><td>${escapeHtml(q.answer)}</td><td>${escapeHtml(q.explanation || '')}</td></tr>`;
+      }).join('');
+      const xls = `<meta charset="UTF-8"><h3>학급 결과 백업</h3><table border="1"><tr><th>학급</th><th>번호</th><th>이름</th><th>점수</th><th>정답률</th><th>소요시간</th><th>틀린문항</th></tr>${rows}</table><br/><h3>출제 문항 백업 (복사해서 재사용 가능)</h3><table border="1"><tr><th>유형</th><th>배점</th><th>문제</th><th>보기1</th><th>보기2</th><th>보기3</th><th>보기4</th><th>보기5</th><th>정답</th><th>해설</th></tr>${qRows}</table>`;
       downloadFile(`과학형성평가_백업_${new Date().toISOString().slice(0, 10)}.xls`, xls, 'application/vnd.ms-excel;charset=utf-8');
-      showToast('백업 파일이 다운로드되었습니다.');
+      showToast('성적 및 출제문항 백업 파일이 다운로드되었습니다.');
     }
 
-    function clearResultsWithBackup() {
+    async function clearResultsWithBackup() {
       if (state.results.length) exportBackupXls();
+      if (__fbDb) {
+        try {
+          const snap = await __fbDb.collection(CLOUD_PATHS.resultsCollection).get();
+          const batch = __fbDb.batch();
+          snap.forEach((doc) => batch.delete(doc.ref));
+          await batch.commit();
+        } catch (err) {
+          console.warn('클라우드 결과 초기화 오류:', err);
+        }
+      }
       state.results = [];
       saveStorage();
       renderTopScorer();
       renderTeacherDashboard();
-      showToast('백업 후 결과가 초기화되었습니다.');
+      showToast('백업 후 클라우드·로컬 결과가 모두 초기화되었습니다.');
     }
 
-    function saveFirebaseConfig() {
+    async function saveFirebaseConfig() {
       const val = document.getElementById('firebaseConfigInput').value.trim();
+      const parsed = parseFirebaseConfigText(val);
+      const msgEl = document.getElementById('deployMsg');
+      if (!parsed) {
+        if (msgEl) {
+          msgEl.className = 'text-xs text-rose-400 font-bold';
+          msgEl.textContent = '❌ apiKey와 projectId를 찾을 수 없습니다. Firebase 콘솔의 const firebaseConfig = { ... }; 코드를 그대로 붙여넣어 주세요.';
+        }
+        showToast('firebaseConfig 형식을 확인해 주세요.');
+        return;
+      }
       localStorage.setItem(STORAGE_KEYS.firebaseConfig, val);
-      document.getElementById('deployMsg').textContent = 'Firebase 설정이 저장되었습니다.';
-      showToast('설정이 저장되었습니다.');
+      if (msgEl) {
+        msgEl.className = 'text-xs text-sky-300 font-bold';
+        msgEl.textContent = 'Firebase 클라우드 연결 테스트 중...';
+      }
+      const ok = await initFirebaseSync();
+      if (ok && state.questions.length > 0) {
+        await syncQuestionsToCloud(state.questions);
+      }
+      if (ok) {
+        if (msgEl) {
+          msgEl.className = 'text-xs text-emerald-400 font-bold';
+          msgEl.textContent = `✅ Firebase(${parsed.projectId}) 실시간 연동 완료! 이제 아래 [학생모드 index.html]을 생성해 GitHub에 딱 1번만 업데이트해 주세요.`;
+        }
+        showToast('Firebase 실시간 연동 성공!');
+      }
+    }
+
+    function copyFirestoreRules() {
+      const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /science_assessment_config/{docId} {\n      allow read, write: if true;\n    }\n    match /science_assessment_results/{docId} {\n      allow read, write: if true;\n    }\n  }\n}`;
+      const ta = document.createElement('textarea');
+      ta.value = rules;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('deployMsg').textContent = 'Firestore 보안 규칙이 복사되었습니다. Firebase 콘솔 > Firestore Database > [규칙] 탭에 붙여넣고 [게시]를 눌러주세요!';
+      showToast('Firestore 보안 규칙이 복사되었습니다.');
     }
 
     function escapeScriptJson(value) {
@@ -1318,7 +1902,8 @@ let state = {
     function buildDeployHtmlCode() {
       const clone = document.documentElement.cloneNode(true);
 
-      // 배포용 index.html은 항상 학생모드 브리핑(정보 입력) 화면으로 시작하고 타이머는 정지 상태로 초기화합니다.
+      // 배포용 index.html은 학생에게 깔끔한 학생모드 대기실로 열리되,
+      // 교사는 배포된 GitHub 주소에서도 시크릿 진입(⚛️ 5번 클릭 또는 Ctrl+Shift+T -> 2005)으로 바로 단원 교체가 가능하도록 숨김 유지합니다.
       const studentView = clone.querySelector('#studentView');
       const infoCard = clone.querySelector('#studentInfoCard');
       const missionScreen = clone.querySelector('#missionQuizScreen');
@@ -1332,12 +1917,17 @@ let state = {
       const resultsBody = clone.querySelector('#resultsTableBody');
       const pasteInput = clone.querySelector('#pasteQuestionsInput');
       const fbInput = clone.querySelector('#firebaseConfigInput');
+      const warnBanner = clone.querySelector('#cloudWarningBanner');
 
       if (studentView) studentView.classList.remove('hidden');
       if (infoCard) infoCard.classList.remove('hidden');
       if (missionScreen) missionScreen.classList.add('hidden');
-      if (teacherView) teacherView.remove();
+      if (teacherView) teacherView.classList.add('hidden');
       if (teacherBtn) teacherBtn.classList.add('hidden');
+      if (warnBanner) {
+        warnBanner.classList.add('hidden');
+        warnBanner.innerHTML = '';
+      }
       if (modeBadge) {
         modeBadge.textContent = '학생 모드';
         modeBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold';
@@ -1359,42 +1949,22 @@ let state = {
 
       const savedFbConfig = (document.getElementById('firebaseConfigInput')?.value || localStorage.getItem(STORAGE_KEYS.firebaseConfig) || '').trim();
       const embeddedQuestions = Array.isArray(state.questions) ? state.questions : [];
+      const embeddedUpdatedAt = Number(state.questionsUpdatedAt || Date.now());
 
       const scripts = clone.querySelectorAll('script');
       const mainScript = scripts[scripts.length - 1];
       if (mainScript) {
         const bootInjection = [
-          '    // GitHub 학생모드 배포용 내장 데이터 (새 단원 문항 반영)',
+          '    // GitHub 학생모드 배포용 초기 데이터 (Firebase 실시간 클라우드 문항이 항상 최우선 적용됨)',
           `    const EMBEDDED_STUDENT_QUESTIONS = ${escapeScriptJson(embeddedQuestions)};`,
+          `    const EMBEDDED_QUESTIONS_UPDATED_AT = ${embeddedUpdatedAt};`,
           `    const EMBEDDED_FIREBASE_CONFIG = ${escapeScriptJson(savedFbConfig)};`,
           '    window.__FORCE_STUDENT_DEPLOY_MODE = true;'
         ].join('\n');
 
-        let updatedScript = mainScript.textContent.replace(
+        const updatedScript = mainScript.textContent.replace(
           /let state = \{[\s\S]*?\n    \};/,
           (match) => `${bootInjection}\n${match}`
-        );
-
-        updatedScript = updatedScript.replace(
-          /function loadStorage\(\) \{[\s\S]*?\n    \}/,
-          `function loadStorage() {
-      try {
-        if (Array.isArray(EMBEDDED_STUDENT_QUESTIONS) && EMBEDDED_STUDENT_QUESTIONS.length > 0) {
-          state.questions = EMBEDDED_STUDENT_QUESTIONS;
-          localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(state.questions));
-        } else {
-          const qRaw = localStorage.getItem(STORAGE_KEYS.questions);
-          if (qRaw) state.questions = JSON.parse(qRaw) || [];
-        }
-        const rRaw = localStorage.getItem(STORAGE_KEYS.results);
-        if (rRaw) state.results = JSON.parse(rRaw) || [];
-        if (EMBEDDED_FIREBASE_CONFIG) {
-          localStorage.setItem(STORAGE_KEYS.firebaseConfig, EMBEDDED_FIREBASE_CONFIG);
-        }
-      } catch (err) {
-        console.warn('배포용 문항을 불러오는 중 오류가 발생했습니다.', err);
-      }
-    }`
         );
 
         mainScript.textContent = updatedScript;
@@ -1490,6 +2060,7 @@ let state = {
       stopQuizTimer();
       renderTopScorer();
       renderStudentQuiz();
+      initFirebaseSync();
     });
   </script>
 
